@@ -1,0 +1,24 @@
+<!-- play | gesture: a quick press | state: play → pause -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-play" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-play { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-play * { transform-box: fill-box; transform-origin: center; }
+.di-play .go, .di-play .hold { transition: transform calc(280 * var(--di-t)) ease, opacity calc(200 * var(--di-t)) ease; }
+.di-play .hold { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.di-play:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-play {
+  .go { opacity: 0; transform: rotate(90deg) scale(.6); }
+  .hold { opacity: 1; transform: none; }
+}
+.di-play:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-play {
+  .press { animation: di-play-press calc(500 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-play-press { 30% { transform: scale(.9); } 65% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .di-play * { animation: none !important; transition: none !important; } }
+</style>
+<g class="press">
+<path class="go" d="M8.5 5L19 12 8.5 19z"/>
+<path class="hold" d="M8.5 5.5v13M15.5 5.5v13"/>
+</g>
+</svg>

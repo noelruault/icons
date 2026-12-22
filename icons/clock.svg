@@ -1,0 +1,18 @@
+<!-- clock | gesture: the minute hand runs a full lap while the hour hand creeps on and back -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-clock" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-clock { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-clock * { transform-box: view-box; transform-origin: 12px 12px; }
+.di-clock:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-clock {
+  .minute { animation: di-clock-lap calc(900 * var(--di-t)) cubic-bezier(.5, 0, .2, 1.15); }
+  .hour { animation: di-clock-creep calc(900 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-clock-lap { to { transform: rotate(360deg); } }
+@keyframes di-clock-creep { 60% { transform: rotate(30deg); } }
+@media (prefers-reduced-motion: reduce) { .di-clock * { animation: none !important; transition: none !important; } }
+</style>
+<circle cx="12" cy="12" r="8.5"/>
+<path class="minute" d="M12 6.75V12"/>
+<path class="hour" d="M12 12l3.25 1.75"/>
+</svg>

@@ -1,0 +1,18 @@
+<!-- chart | gesture: the bars dip and grow back one after another -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-chart" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-chart { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-chart * { transform-box: fill-box; transform-origin: 50% 100%; }
+.di-chart:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-chart {
+  .low { animation: di-chart-grow calc(520 * var(--di-t)) ease-in-out; }
+  .high { animation: di-chart-grow calc(520 * var(--di-t)) ease-in-out calc(110 * var(--di-t)); }
+  .mid { animation: di-chart-grow calc(520 * var(--di-t)) ease-in-out calc(220 * var(--di-t)); }
+}
+@keyframes di-chart-grow { 35% { transform: scaleY(.7); } 70% { transform: scaleY(1.06); } }
+@media (prefers-reduced-motion: reduce) { .di-chart * { animation: none !important; transition: none !important; } }
+</style>
+<rect class="low" x="3" y="12.5" width="4" height="8.5" rx="1.5"/>
+<rect class="high" x="10" y="3" width="4" height="18" rx="1.5"/>
+<rect class="mid" x="17" y="8" width="4" height="13" rx="1.5"/>
+</svg>

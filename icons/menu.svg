@@ -1,0 +1,25 @@
+<!-- menu | gesture: the bars slide out in a stagger | state: menu → close -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-menu { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-menu * { transform-box: fill-box; transform-origin: center; }
+.di-menu :is(.top, .middle, .bottom) { transition: transform calc(320 * var(--di-t)) cubic-bezier(.4, 0, .2, 1.2), opacity calc(160 * var(--di-t)) ease; }
+.di-menu:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-menu {
+  .top { transform: translateY(5.5px) rotate(45deg); }
+  .middle { opacity: 0; transform: translateX(-4px); }
+  .bottom { transform: translateY(-5.5px) rotate(-45deg); }
+}
+.di-menu:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-menu {
+  .top path { animation: di-menu-slide calc(420 * var(--di-t)) ease-in-out; }
+  .middle path { animation: di-menu-slide calc(420 * var(--di-t)) ease-in-out calc(90 * var(--di-t)); }
+  .bottom path { animation: di-menu-slide calc(420 * var(--di-t)) ease-in-out calc(180 * var(--di-t)); }
+}
+@keyframes di-menu-slide { 45% { transform: translateX(2.25px); } }
+@media (prefers-reduced-motion: reduce) { .di-menu * { animation: none !important; transition: none !important; } }
+</style>
+<g class="top"><path d="M4 6.5h16"/></g>
+<g class="middle"><path d="M4 12h10.5"/></g>
+<g class="bottom"><path d="M4 17.5h16"/></g>
+</svg>

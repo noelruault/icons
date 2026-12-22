@@ -1,0 +1,18 @@
+<!-- sync | gesture: half a turn, which lands on the same picture -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-sync" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-sync { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-sync * { transform-box: fill-box; transform-origin: center; }
+.di-sync .spin { transform-box: view-box; transform-origin: 12px 12px; }
+.di-sync:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-sync {
+  .spin { animation: di-sync-spin calc(700 * var(--di-t)) cubic-bezier(.5, 0, .2, 1.25); }
+}
+@keyframes di-sync-spin { to { transform: rotate(180deg); } }
+@media (prefers-reduced-motion: reduce) { .di-sync * { animation: none !important; transition: none !important; } }
+</style>
+<g class="spin">
+<path d="M4.1 10.6A8 8 0 0 1 19 8M19 3.5V8h-4.5"/>
+<path d="M19.9 13.4A8 8 0 0 1 5 16M5 20.5V16h4.5"/>
+</g>
+</svg>

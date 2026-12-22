@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>icons: 24 stencil-cut icons that move</title>
+<meta name="description" content="24 original SVG icons with a hover gesture, state changes and theming, in plain CSS. No dependencies, no JavaScript, one file per icon.">
+<script>
+// Runs before first paint so a dark-mode visitor never sees a light flash.
+if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+</script>
+<style>
+:root {
+  --paper: #f2eee4; --panel: #faf7f0; --ink: #18160f; --soft: #6b6557; --rule: #18160f2e; --grid: #18160f0d; --accent: #d6401c;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --stage-size: 56px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: #0e1f30; --panel: #13283c; --ink: #e9f1f8; --soft: #8ea6bb; --rule: #e9f1f83d; --grid: #e9f1f80f; --accent: #ffb84d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); font: 13px/1.5 var(--mono);
+  background: var(--paper) linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+}
+.page { max-width: 78rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p, ol { margin: 0; padding: 0; }
+.label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+
+.masthead { display: flex; flex-wrap: wrap; gap: 2.5rem 4rem; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; }
+.masthead h1 { font-size: clamp(3rem, 9vw, 6.75rem); line-height: .88; letter-spacing: -.07em; font-weight: 800; margin: 1rem 0 1.5rem -.06em; }
+.masthead h1 em { font-style: normal; color: var(--accent); }
+.lede { max-width: 34rem; font-size: 14px; }
+/* The dimension line under the title: the drawing rules, written the way a drawing states them. */
+.rules { display: flex; flex-wrap: wrap; margin-top: 1.5rem; border-top: 1.5px solid var(--ink); max-width: 34rem; }
+.rules span { flex: 1 0 auto; padding: .4rem .75rem .4rem 0; margin-right: .75rem; position: relative; }
+.rules span::before { content: ""; position: absolute; left: 0; top: -5px; height: 9px; border-left: 1.5px solid var(--ink); }
+.rules b { display: block; font-size: 15px; }
+
+/* Title block, as in the corner of an engineering drawing. */
+.block { flex: 0 1 25rem; border: 1.5px solid var(--ink); background: var(--panel); }
+.block > * { display: flex; align-items: center; gap: .75rem; padding: .55rem .8rem; border-bottom: 1px solid var(--rule); min-height: 2.6rem; }
+.block > :last-child { border-bottom: 0; }
+.block .label { flex: 0 0 4.2rem; }
+.block input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.block output { flex: 0 0 3.6rem; text-align: right; font-weight: 700; }
+.block .switch { display: inline-flex; align-items: center; gap: .6rem; padding: .25rem .6rem; border: 1px solid var(--rule); --di-size: 18px; white-space: nowrap; }
+.block .switch:hover, .block .switch[aria-pressed="true"] { border-color: var(--ink); }
+.block .buttons { justify-content: space-between; flex-wrap: wrap; }
+
+.sheet { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); border-top: 1.5px solid var(--ink); border-left: 1px solid var(--rule); background: var(--panel); }
+.plate { display: flex; flex-direction: column; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.stage {
+  --di-size: var(--stage-size); --mark: var(--rule);
+  display: grid; place-items: center; width: 100%; min-height: 9.5rem; position: relative;
+  /* Crop marks in the four corners, drawn as eight one-pixel gradients so no image is needed. */
+  background:
+    linear-gradient(var(--mark), var(--mark)) 10px 10px / 9px 1px, linear-gradient(var(--mark), var(--mark)) 10px 10px / 1px 9px,
+    linear-gradient(var(--mark), var(--mark)) calc(100% - 10px) 10px / 9px 1px, linear-gradient(var(--mark), var(--mark)) calc(100% - 10px) 10px / 1px 9px,
+    linear-gradient(var(--mark), var(--mark)) 10px calc(100% - 10px) / 9px 1px, linear-gradient(var(--mark), var(--mark)) 10px calc(100% - 10px) / 1px 9px,
+    linear-gradient(var(--mark), var(--mark)) calc(100% - 10px) calc(100% - 10px) / 9px 1px, linear-gradient(var(--mark), var(--mark)) calc(100% - 10px) calc(100% - 10px) / 1px 9px;
+  background-repeat: no-repeat;
+}
+.stage:hover, .stage:focus-visible { --mark: var(--accent); }
+.stage[aria-pressed="true"] { color: var(--accent); }
+.caption { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .1rem .6rem; padding: .7rem .8rem .8rem; border-top: 1px solid var(--rule); flex: 1; align-content: start; }
+.number { color: var(--soft); font-size: 11px; }
+.caption h2 { font-size: 14px; font-weight: 700; }
+.copy { --di-size: 18px; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid var(--rule); color: var(--soft); }
+.copy:hover, .copy:focus-visible { color: var(--ink); border-color: var(--ink); }
+.copy:has([data-state="on"]) { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+.gesture { grid-column: 1 / -1; color: var(--soft); font-size: 12px; line-height: 1.4; margin-top: .3rem; }
+.state { grid-column: 1 / -1; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-top: .5rem; display: flex; gap: .4rem; color: var(--soft); }
+.state.none { opacity: .55; }
+.state span + span::before { content: "→ "; color: var(--soft); font-weight: 400; }
+.stage[aria-pressed="false"] + .caption .state span:first-child,
+.stage[aria-pressed="true"] + .caption .state span:last-child { color: var(--accent); font-weight: 700; }
+
+.notes { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 3.5rem; }
+.notes section { flex: 1 1 19rem; min-width: 0; border-top: 1.5px solid var(--ink); padding-top: .8rem; }
+.notes h2 { font-size: 15px; margin: .2rem 0 .5rem; }
+.notes p { color: var(--soft); margin-bottom: .8rem; }
+.notes code { color: var(--ink); }
+pre { margin: 0; padding: .8rem; border: 1px solid var(--rule); background: var(--panel); font: 12px/1.55 var(--mono); overflow-x: auto; max-height: 15rem; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: .8rem; border-top: 1px solid var(--rule); color: var(--soft); }
+.status { position: fixed; left: 50%; bottom: 1.5rem; translate: -50% 0; padding: .5rem .9rem; background: var(--ink); color: var(--paper); font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.status.shown { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .status { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+<div>
+<p class="label">Sheet 1 of 1 · 24 parts · MIT</p>
+<h1>icons<br>that move<em>.</em></h1>
+<p class="lede">24 original icons, cut like a stencil: the parts never touch, so every part can move on its own. Hover or focus one to see its gesture; click one with a second state to flip it. Plain SVG and CSS, one file per icon, nothing to install.</p>
+<p class="rules"><span><b>24 × 24</b>grid</span><span><b>1.75</b>stroke</span><span><b>round</b>caps, joins</span><span><b>2.75</b>gap between parts</span></p>
+</div>
+
+<div class="block" role="group" aria-label="Drawing controls">
+<label><span class="label">Size</span><input type="range" name="size" min="16" max="96" step="8" value="56"><output>56 px</output></label>
+<label><span class="label">Stroke</span><input type="range" name="stroke" min="1" max="2.5" step="0.25" value="1.75"><output>1.75</output></label>
+<label><span class="label">Speed</span><input type="range" name="speed" min="0.25" max="3" step="0.25" value="1"><output>1×</output></label>
+<div class="buttons">
+<span class="label">Sheet</span>
+<button class="switch" id="theme" type="button" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" class="di di-sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle class="core" cx="12" cy="12" r="4"/>
+<g class="turn">
+<path class="rays" d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M16.95 7.05l1.77-1.77M7.05 7.05L5.28 5.28M7.05 16.95l-1.77 1.77M16.95 16.95l1.77 1.77"/>
+</g>
+<g class="rock">
+<path class="moon" d="M19.7 15.6A8.5 8.5 0 1 1 8.4 4.3a8.5 8.5 0 0 0 11.3 11.3z"/>
+</g>
+</svg><span>light</span></button>
+<button class="switch" id="states" type="button" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" class="di di-play" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g class="press">
+<path class="go" d="M8.5 5L19 12 8.5 19z"/>
+<path class="hold" d="M8.5 5.5v13M15.5 5.5v13"/>
+</g>
+</svg><span>flip 8 states</span></button>
+</div>
+</div>
+</header>
+
+<main>
+<ol class="sheet">
+<li class="plate" data-name="bell">
+<button class="stage" type="button" aria-label="bell: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-bell" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-bell { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-bell * { transform-box: fill-box; transform-origin: center; }
+.di-bell .swing { transform-origin: 50% 0; }
+.di-bell:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-bell {
+  .swing { animation: di-bell-swing calc(800 * var(--di-t)) ease-in-out; }
+  .clapper { animation: di-bell-clapper calc(800 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-bell-swing { 20% { transform: rotate(13deg); } 45% { transform: rotate(-10deg); } 70% { transform: rotate(6deg); } }
+@keyframes di-bell-clapper { 25% { transform: translateX(-2.25px); } 50% { transform: translateX(2px); } 75% { transform: translateX(-1px); } }
+@media (prefers-reduced-motion: reduce) { .di-bell * { animation: none !important; transition: none !important; } }
+</style>
+<g class="swing">
+<path d="M12 2.75V3"/>
+<path d="M5.75 15.5C6.75 14 7 12.5 7 10.5a5 5 0 0 1 10 0c0 2 .25 3.5 1.25 5"/>
+<path d="M4.5 18.25h15"/>
+</g>
+<path class="clapper" d="M10.75 21h2.5"/>
+</svg></button>
+<div class="caption">
+<span class="number">01</span>
+<h2>bell</h2>
+<button class="copy" type="button" aria-label="Copy the bell icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">it swings from its hook and the clapper lags behind.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="bolt">
+<button class="stage" type="button" aria-label="bolt: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-bolt" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-bolt { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-bolt * { transform-box: fill-box; transform-origin: center; }
+.di-bolt:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-bolt {
+  .strike { animation: di-bolt-strike calc(600 * var(--di-t)) ease-out; }
+}
+@keyframes di-bolt-strike { 12% { transform: translateY(1.5px) scale(1.1); opacity: .35; } 28% { opacity: 1; } 42% { transform: translateY(0) scale(1.04); opacity: .5; } 58% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .di-bolt * { animation: none !important; transition: none !important; } }
+</style>
+<path class="strike" d="M13.5 2.75L5 13.5h6l-.5 7.75L19 10.5h-6z"/>
+</svg></button>
+<div class="caption">
+<span class="number">02</span>
+<h2>bolt</h2>
+<button class="copy" type="button" aria-label="Copy the bolt icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">it strikes, flickering twice.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="branch">
+<button class="stage" type="button" aria-label="branch: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-branch" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-branch { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-branch * { transform-box: fill-box; transform-origin: center; }
+.di-branch:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-branch {
+  .base { animation: di-branch-pop calc(420 * var(--di-t)) ease-in-out; }
+  .head { animation: di-branch-pop calc(420 * var(--di-t)) ease-in-out calc(160 * var(--di-t)); }
+  .tip { animation: di-branch-pop calc(420 * var(--di-t)) ease-in-out calc(320 * var(--di-t)); }
+}
+@keyframes di-branch-pop { 45% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .di-branch * { animation: none !important; transition: none !important; } }
+</style>
+<circle class="head" cx="6" cy="5" r="2"/>
+<circle class="base" cx="6" cy="19" r="2"/>
+<circle class="tip" cx="18" cy="7" r="2"/>
+<path d="M6 9.75v4.5"/>
+<path d="M18 11.75V12a7 7 0 0 1-7 7h-.25"/>
+</svg></button>
+<div class="caption">
+<span class="number">03</span>
+<h2>branch</h2>
+<button class="copy" type="button" aria-label="Copy the branch icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the three commits light up in order.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="calendar">
+<button class="stage" type="button" aria-label="calendar: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-calendar" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-calendar { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-calendar * { transform-box: fill-box; transform-origin: center; }
+.di-calendar:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-calendar {
+  .rings { animation: di-calendar-hop calc(400 * var(--di-t)) ease-in-out; }
+  .day1 { animation: di-calendar-day calc(380 * var(--di-t)) ease-in-out calc(100 * var(--di-t)); }
+  .day2 { animation: di-calendar-day calc(380 * var(--di-t)) ease-in-out calc(240 * var(--di-t)); }
+  .day3 { animation: di-calendar-day calc(380 * var(--di-t)) ease-in-out calc(380 * var(--di-t)); }
+}
+@keyframes di-calendar-hop { 45% { transform: translateY(-1px); } }
+@keyframes di-calendar-day { 45% { transform: translateY(-1.5px); } }
+@media (prefers-reduced-motion: reduce) { .di-calendar * { animation: none !important; transition: none !important; } }
+</style>
+<rect x="3.5" y="6.5" width="17" height="14.5" rx="2.5"/>
+<path class="rings" d="M8 2.75v1M16 2.75v1"/>
+<path d="M7.5 11h9"/>
+<path class="day1" d="M8 16h.01"/>
+<path class="day2" d="M12 16h.01"/>
+<path class="day3" d="M16 16h.01"/>
+</svg></button>
+<div class="caption">
+<span class="number">04</span>
+<h2>calendar</h2>
+<button class="copy" type="button" aria-label="Copy the calendar icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the rings hop and the days tick by.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="chart">
+<button class="stage" type="button" aria-label="chart: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-chart" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-chart { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-chart * { transform-box: fill-box; transform-origin: 50% 100%; }
+.di-chart:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-chart {
+  .low { animation: di-chart-grow calc(520 * var(--di-t)) ease-in-out; }
+  .high { animation: di-chart-grow calc(520 * var(--di-t)) ease-in-out calc(110 * var(--di-t)); }
+  .mid { animation: di-chart-grow calc(520 * var(--di-t)) ease-in-out calc(220 * var(--di-t)); }
+}
+@keyframes di-chart-grow { 35% { transform: scaleY(.7); } 70% { transform: scaleY(1.06); } }
+@media (prefers-reduced-motion: reduce) { .di-chart * { animation: none !important; transition: none !important; } }
+</style>
+<rect class="low" x="3" y="12.5" width="4" height="8.5" rx="1.5"/>
+<rect class="high" x="10" y="3" width="4" height="18" rx="1.5"/>
+<rect class="mid" x="17" y="8" width="4" height="13" rx="1.5"/>
+</svg></button>
+<div class="caption">
+<span class="number">05</span>
+<h2>chart</h2>
+<button class="copy" type="button" aria-label="Copy the chart icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the bars dip and grow back one after another.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="check">
+<button class="stage" type="button" aria-label="check: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-check { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-check * { transform-box: fill-box; transform-origin: center; }
+.di-check .ring { transform-box: view-box; transform-origin: 12px 12px; }
+.di-check:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-check {
+  .ring { animation: di-check-ring calc(650 * var(--di-t)) ease-in-out; }
+  .tick { animation: di-check-land calc(650 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-check-ring { 40% { transform: rotate(-14deg); } 75% { transform: rotate(5deg); } }
+@keyframes di-check-land { 30% { transform: translate(-1px, -1.5px) scale(.9); } 60% { transform: translate(.25px, .5px) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .di-check * { animation: none !important; transition: none !important; } }
+</style>
+<path class="ring" d="M19.7 8.4A8.5 8.5 0 1 1 14.9 4"/>
+<path class="tick" d="M7.5 12l3.5 3.5L19 4"/>
+</svg></button>
+<div class="caption">
+<span class="number">06</span>
+<h2>check</h2>
+<button class="copy" type="button" aria-label="Copy the check icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the ring gives way and the tick lands.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="clock">
+<button class="stage" type="button" aria-label="clock: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-clock" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-clock { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-clock * { transform-box: view-box; transform-origin: 12px 12px; }
+.di-clock:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-clock {
+  .minute { animation: di-clock-lap calc(900 * var(--di-t)) cubic-bezier(.5, 0, .2, 1.15); }
+  .hour { animation: di-clock-creep calc(900 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-clock-lap { to { transform: rotate(360deg); } }
+@keyframes di-clock-creep { 60% { transform: rotate(30deg); } }
+@media (prefers-reduced-motion: reduce) { .di-clock * { animation: none !important; transition: none !important; } }
+</style>
+<circle cx="12" cy="12" r="8.5"/>
+<path class="minute" d="M12 6.75V12"/>
+<path class="hour" d="M12 12l3.25 1.75"/>
+</svg></button>
+<div class="caption">
+<span class="number">07</span>
+<h2>clock</h2>
+<button class="copy" type="button" aria-label="Copy the clock icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the minute hand runs a full lap while the hour hand creeps on and back.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="code">
+<button class="stage" type="button" aria-label="code: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-code" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-code { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-code * { transform-box: fill-box; transform-origin: center; }
+.di-code:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-code {
+  .left { animation: di-code-left calc(600 * var(--di-t)) ease-in-out; }
+  .right { animation: di-code-right calc(600 * var(--di-t)) ease-in-out; }
+  .slash { animation: di-code-lean calc(600 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-code-left { 40% { transform: translateX(-1.5px); } }
+@keyframes di-code-right { 40% { transform: translateX(1.5px); } }
+@keyframes di-code-lean { 40% { transform: rotate(14deg); } 75% { transform: rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .di-code * { animation: none !important; transition: none !important; } }
+</style>
+<path class="left" d="M7.5 7.5L3 12l4.5 4.5"/>
+<path class="right" d="M16.5 7.5L21 12l-4.5 4.5"/>
+<path class="slash" d="M13.75 5l-3.5 14"/>
+</svg></button>
+<div class="caption">
+<span class="number">08</span>
+<h2>code</h2>
+<button class="copy" type="button" aria-label="Copy the code icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the brackets open and the slash leans.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="copy">
+<button class="stage" type="button" aria-pressed="false" aria-label="copy: switch between copy and copied"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-copy { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-copy * { transform-box: fill-box; transform-origin: center; }
+.di-copy :is(.back, .front) { transition: transform calc(260 * var(--di-t)) ease, opacity calc(260 * var(--di-t)) ease; }
+.di-copy .tick { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset calc(320 * var(--di-t)) ease, opacity calc(120 * var(--di-t)) ease; }
+.di-copy:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-copy {
+  .back { opacity: 0; transform: translate(3px, 3px); }
+  .front { transform: translate(-3px, -3px); }
+  .tick { opacity: 1; stroke-dashoffset: 0; }
+}
+.di-copy:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-copy {
+  .back { animation: di-copy-back calc(550 * var(--di-t)) ease-in-out; }
+  .nudge { animation: di-copy-front calc(550 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-copy-back { 45% { transform: translate(-1.25px, -1.25px); } }
+@keyframes di-copy-front { 45% { transform: translate(1px, 1px); } }
+@media (prefers-reduced-motion: reduce) { .di-copy * { animation: none !important; transition: none !important; } }
+</style>
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<div class="caption">
+<span class="number">09</span>
+<h2>copy</h2>
+<button class="copy" type="button" aria-label="Copy the copy icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the two sheets slide apart.</p>
+<p class="state"><span>copy</span><span>copied</span></p>
+</div>
+</li>
+<li class="plate" data-name="download">
+<button class="stage" type="button" aria-label="download: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-download" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-download { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-download * { transform-box: fill-box; transform-origin: center; }
+.di-download:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-download {
+  .arrow { animation: di-download-drop calc(700 * var(--di-t)) ease-in-out; }
+  .tray { animation: di-download-catch calc(700 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-download-drop { 25% { transform: translateY(-1.5px); } 55% { transform: translateY(3px); } 78% { transform: translateY(-.5px); } }
+@keyframes di-download-catch { 50% { transform: none; } 65% { transform: translateY(1.25px); } }
+@media (prefers-reduced-motion: reduce) { .di-download * { animation: none !important; transition: none !important; } }
+</style>
+<path class="arrow" d="M12 3v10.5M7.5 9L12 13.5 16.5 9"/>
+<path class="tray" d="M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5"/>
+</svg></button>
+<div class="caption">
+<span class="number">10</span>
+<h2>download</h2>
+<button class="copy" type="button" aria-label="Copy the download icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the arrow winds up, drops, and the tray takes the weight.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="external">
+<button class="stage" type="button" aria-label="external: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-external" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-external { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-external * { transform-box: fill-box; transform-origin: center; }
+.di-external:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-external {
+  .arrow { animation: di-external-shoot calc(600 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-external-shoot { 28% { transform: translate(-1.25px, 1.25px); } 60% { transform: translate(1.5px, -1.5px); } }
+@media (prefers-reduced-motion: reduce) { .di-external * { animation: none !important; transition: none !important; } }
+</style>
+<path d="M10.5 5.5H6A2.5 2.5 0 0 0 3.5 8v10A2.5 2.5 0 0 0 6 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-4.5"/>
+<path class="arrow" d="M11 13l9.5-9.5M14 3.5h6.5V10"/>
+</svg></button>
+<div class="caption">
+<span class="number">11</span>
+<h2>external</h2>
+<button class="copy" type="button" aria-label="Copy the external icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the arrow pulls back and shoots out of the frame.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="eye">
+<button class="stage" type="button" aria-pressed="false" aria-label="eye: switch between visible and hidden"><svg xmlns="http://www.w3.org/2000/svg" class="di di-eye" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-eye { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-eye * { transform-box: fill-box; transform-origin: center; }
+.di-eye :is(.open, .shut) { transition: transform calc(260 * var(--di-t)) ease, opacity calc(200 * var(--di-t)) ease; }
+.di-eye .shut { opacity: 0; transform: translateY(-3px); }
+.di-eye:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-eye {
+  .open { opacity: 0; transform: translateY(2px) scale(.9); }
+  .shut { opacity: 1; transform: none; }
+}
+.di-eye:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-eye {
+  .pupil { animation: di-eye-glance calc(800 * var(--di-t)) ease-in-out; }
+  .lashes { animation: di-eye-flutter calc(500 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-eye-glance { 25% { transform: translateX(-2.25px); } 65% { transform: translateX(2.25px); } }
+@keyframes di-eye-flutter { 30%, 70% { transform: translateY(-1px); } 50% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .di-eye * { animation: none !important; transition: none !important; } }
+</style>
+<g class="open">
+<path d="M2.5 12C5 7.5 8.5 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-6 6.5-9.5 6.5S5 16.5 2.5 12z"/>
+<circle class="pupil" cx="12" cy="12" r="2.75"/>
+</g>
+<g class="shut">
+<path d="M3 10.5c2.5 3.5 5.5 5.5 9 5.5s6.5-2 9-5.5"/>
+<path class="lashes" d="M12 18.75v1.5M6.4 16.7l-.9 1.3M17.6 16.7l.9 1.3"/>
+</g>
+</svg></button>
+<div class="caption">
+<span class="number">12</span>
+<h2>eye</h2>
+<button class="copy" type="button" aria-label="Copy the eye icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">a glance left and right.</p>
+<p class="state"><span>visible</span><span>hidden</span></p>
+</div>
+</li>
+<li class="plate" data-name="folder">
+<button class="stage" type="button" aria-label="folder: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-folder" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-folder { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-folder * { transform-box: fill-box; transform-origin: 50% 100%; }
+.di-folder:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-folder {
+  .front { animation: di-folder-open calc(700 * var(--di-t)) ease-in-out; }
+  .tab { animation: di-folder-tab calc(700 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-folder-open { 35%, 60% { transform: skewX(-12deg) scaleY(.86); } }
+@keyframes di-folder-tab { 35%, 60% { transform: translateY(-.75px); } }
+@media (prefers-reduced-motion: reduce) { .di-folder * { animation: none !important; transition: none !important; } }
+</style>
+<path class="tab" d="M4.5 6.75V6A1.5 1.5 0 0 1 6 4.5h3l2 2.25h8.5"/>
+<rect class="front" x="3.5" y="9.5" width="17" height="11" rx="2.5"/>
+</svg></button>
+<div class="caption">
+<span class="number">13</span>
+<h2>folder</h2>
+<button class="copy" type="button" aria-label="Copy the folder icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the front leans open under its tab.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="heart">
+<button class="stage" type="button" aria-pressed="false" aria-label="heart: switch between outline and filled"><svg xmlns="http://www.w3.org/2000/svg" class="di di-heart" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-heart { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-heart * { transform-box: fill-box; transform-origin: center; }
+.di-heart .fill { opacity: 0; transform: scale(.2); transition: transform calc(320 * var(--di-t)) cubic-bezier(.3, 1.5, .5, 1), opacity calc(160 * var(--di-t)) ease; }
+.di-heart:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-heart {
+  .fill { opacity: 1; transform: none; }
+}
+.di-heart:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-heart {
+  .beat { animation: di-heart-beat calc(700 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-heart-beat { 18% { transform: scale(1.16); } 36% { transform: scale(.97); } 54% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .di-heart * { animation: none !important; transition: none !important; } }
+</style>
+<g class="beat">
+<path d="M12 20.5S3.5 15.5 3.5 9.25A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8.5 2.05C20.5 15.5 12 20.5 12 20.5z"/>
+<path class="fill" fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.25A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8.5 2.05C20.5 15.5 12 20.5 12 20.5z"/>
+</g>
+</svg></button>
+<div class="caption">
+<span class="number">14</span>
+<h2>heart</h2>
+<button class="copy" type="button" aria-label="Copy the heart icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">two beats.</p>
+<p class="state"><span>outline</span><span>filled</span></p>
+</div>
+</li>
+<li class="plate" data-name="lock">
+<button class="stage" type="button" aria-pressed="false" aria-label="lock: switch between locked and unlocked"><svg xmlns="http://www.w3.org/2000/svg" class="di di-lock" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-lock { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-lock * { transform-box: fill-box; transform-origin: center; }
+.di-lock .shackle { transform-origin: 100% 100%; transition: transform calc(320 * var(--di-t)) cubic-bezier(.3, 1.5, .5, 1); }
+.di-lock:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-lock {
+  .shackle { transform: rotate(24deg); }
+}
+.di-lock:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-lock {
+  .tug { animation: di-lock-tug calc(600 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-lock-tug { 20%, 60% { transform: translateY(-1.25px); } 40%, 80% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .di-lock * { animation: none !important; transition: none !important; } }
+</style>
+<g class="tug">
+<path class="shackle" d="M8 8.25V7.5a4 4 0 0 1 8 0v.75"/>
+</g>
+<rect x="4.5" y="11" width="15" height="10" rx="2.5"/>
+<path d="M12 15.5v1"/>
+</svg></button>
+<div class="caption">
+<span class="number">15</span>
+<h2>lock</h2>
+<button class="copy" type="button" aria-label="Copy the lock icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">a tug on the shackle.</p>
+<p class="state"><span>locked</span><span>unlocked</span></p>
+</div>
+</li>
+<li class="plate" data-name="menu">
+<button class="stage" type="button" aria-pressed="false" aria-label="menu: switch between menu and close"><svg xmlns="http://www.w3.org/2000/svg" class="di di-menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-menu { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-menu * { transform-box: fill-box; transform-origin: center; }
+.di-menu :is(.top, .middle, .bottom) { transition: transform calc(320 * var(--di-t)) cubic-bezier(.4, 0, .2, 1.2), opacity calc(160 * var(--di-t)) ease; }
+.di-menu:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-menu {
+  .top { transform: translateY(5.5px) rotate(45deg); }
+  .middle { opacity: 0; transform: translateX(-4px); }
+  .bottom { transform: translateY(-5.5px) rotate(-45deg); }
+}
+.di-menu:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-menu {
+  .top path { animation: di-menu-slide calc(420 * var(--di-t)) ease-in-out; }
+  .middle path { animation: di-menu-slide calc(420 * var(--di-t)) ease-in-out calc(90 * var(--di-t)); }
+  .bottom path { animation: di-menu-slide calc(420 * var(--di-t)) ease-in-out calc(180 * var(--di-t)); }
+}
+@keyframes di-menu-slide { 45% { transform: translateX(2.25px); } }
+@media (prefers-reduced-motion: reduce) { .di-menu * { animation: none !important; transition: none !important; } }
+</style>
+<g class="top"><path d="M4 6.5h16"/></g>
+<g class="middle"><path d="M4 12h10.5"/></g>
+<g class="bottom"><path d="M4 17.5h16"/></g>
+</svg></button>
+<div class="caption">
+<span class="number">16</span>
+<h2>menu</h2>
+<button class="copy" type="button" aria-label="Copy the menu icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the bars slide out in a stagger.</p>
+<p class="state"><span>menu</span><span>close</span></p>
+</div>
+</li>
+<li class="plate" data-name="play">
+<button class="stage" type="button" aria-pressed="false" aria-label="play: switch between play and pause"><svg xmlns="http://www.w3.org/2000/svg" class="di di-play" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-play { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-play * { transform-box: fill-box; transform-origin: center; }
+.di-play .go, .di-play .hold { transition: transform calc(280 * var(--di-t)) ease, opacity calc(200 * var(--di-t)) ease; }
+.di-play .hold { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.di-play:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-play {
+  .go { opacity: 0; transform: rotate(90deg) scale(.6); }
+  .hold { opacity: 1; transform: none; }
+}
+.di-play:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-play {
+  .press { animation: di-play-press calc(500 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-play-press { 30% { transform: scale(.9); } 65% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .di-play * { animation: none !important; transition: none !important; } }
+</style>
+<g class="press">
+<path class="go" d="M8.5 5L19 12 8.5 19z"/>
+<path class="hold" d="M8.5 5.5v13M15.5 5.5v13"/>
+</g>
+</svg></button>
+<div class="caption">
+<span class="number">17</span>
+<h2>play</h2>
+<button class="copy" type="button" aria-label="Copy the play icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">a quick press.</p>
+<p class="state"><span>play</span><span>pause</span></p>
+</div>
+</li>
+<li class="plate" data-name="search">
+<button class="stage" type="button" aria-label="search: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-search { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-search * { transform-box: fill-box; transform-origin: center; }
+.di-search .glint { transform-box: view-box; transform-origin: 10.5px 10.5px; }
+.di-search:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-search {
+  .scan { animation: di-search-scan calc(900 * var(--di-t)) ease-in-out; }
+  .glint { animation: di-search-glint calc(900 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-search-scan { 25% { transform: translate(-1.5px, -1px); } 50% { transform: translate(1px, -1.5px); } 75% { transform: translate(1.25px, 1px); } }
+@keyframes di-search-glint { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .di-search * { animation: none !important; transition: none !important; } }
+</style>
+<g class="scan">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path class="glint" d="M7.5 10.5a3 3 0 0 1 3-3"/>
+<path d="M17.1 17.1L21 21"/>
+</g>
+</svg></button>
+<div class="caption">
+<span class="number">18</span>
+<h2>search</h2>
+<button class="copy" type="button" aria-label="Copy the search icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the glass sweeps a small loop while its glint circles the lens.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="star">
+<button class="stage" type="button" aria-pressed="false" aria-label="star: switch between outline and filled"><svg xmlns="http://www.w3.org/2000/svg" class="di di-star" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-star { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-star * { transform-box: view-box; transform-origin: 12px 12.75px; }
+.di-star .fill { opacity: 0; transform: scale(.2); transition: transform calc(320 * var(--di-t)) cubic-bezier(.3, 1.5, .5, 1), opacity calc(160 * var(--di-t)) ease; }
+.di-star:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-star {
+  .fill { opacity: 1; transform: none; }
+}
+.di-star:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-star {
+  .spin { animation: di-star-spin calc(700 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-star-spin { 50% { transform: rotate(36deg) scale(.88); } to { transform: rotate(72deg); } }
+@media (prefers-reduced-motion: reduce) { .di-star * { animation: none !important; transition: none !important; } }
+</style>
+<g class="spin">
+<path d="M12 3.5l2.41 5.93 6.39.46-4.9 4.13 1.54 6.21L12 16.85l-5.44 3.38 1.54-6.21-4.9-4.13 6.39-.46z"/>
+<path class="fill" fill="currentColor" d="M12 3.5l2.41 5.93 6.39.46-4.9 4.13 1.54 6.21L12 16.85l-5.44 3.38 1.54-6.21-4.9-4.13 6.39-.46z"/>
+</g>
+</svg></button>
+<div class="caption">
+<span class="number">19</span>
+<h2>star</h2>
+<button class="copy" type="button" aria-label="Copy the star icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">a fifth of a turn, which lands on the same picture.</p>
+<p class="state"><span>outline</span><span>filled</span></p>
+</div>
+</li>
+<li class="plate" data-name="sun">
+<button class="stage" type="button" aria-pressed="false" aria-label="sun: switch between sun and moon"><svg xmlns="http://www.w3.org/2000/svg" class="di di-sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-sun { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-sun * { transform-box: fill-box; transform-origin: center; }
+.di-sun :is(.rays, .core, .moon) { transition: transform calc(380 * var(--di-t)) ease, opacity calc(260 * var(--di-t)) ease; }
+.di-sun .moon { opacity: 0; transform: rotate(70deg) scale(.5); }
+.di-sun:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-sun {
+  .rays { opacity: 0; transform: rotate(-60deg) scale(.4); }
+  .core { opacity: 0; transform: scale(.3); }
+  .moon { opacity: 1; transform: none; }
+}
+.di-sun:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-sun {
+  .turn { animation: di-sun-turn calc(650 * var(--di-t)) cubic-bezier(.5, 0, .2, 1.3); }
+  .rock { animation: di-sun-rock calc(650 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-sun-turn { to { transform: rotate(45deg); } }
+@keyframes di-sun-rock { 35% { transform: rotate(-16deg); } 70% { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .di-sun * { animation: none !important; transition: none !important; } }
+</style>
+<circle class="core" cx="12" cy="12" r="4"/>
+<g class="turn">
+<path class="rays" d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M16.95 7.05l1.77-1.77M7.05 7.05L5.28 5.28M7.05 16.95l-1.77 1.77M16.95 16.95l1.77 1.77"/>
+</g>
+<g class="rock">
+<path class="moon" d="M19.7 15.6A8.5 8.5 0 1 1 8.4 4.3a8.5 8.5 0 0 0 11.3 11.3z"/>
+</g>
+</svg></button>
+<div class="caption">
+<span class="number">20</span>
+<h2>sun</h2>
+<button class="copy" type="button" aria-label="Copy the sun icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the rays turn one notch, the moon rocks.</p>
+<p class="state"><span>sun</span><span>moon</span></p>
+</div>
+</li>
+<li class="plate" data-name="sync">
+<button class="stage" type="button" aria-label="sync: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-sync" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-sync { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-sync * { transform-box: fill-box; transform-origin: center; }
+.di-sync .spin { transform-box: view-box; transform-origin: 12px 12px; }
+.di-sync:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-sync {
+  .spin { animation: di-sync-spin calc(700 * var(--di-t)) cubic-bezier(.5, 0, .2, 1.25); }
+}
+@keyframes di-sync-spin { to { transform: rotate(180deg); } }
+@media (prefers-reduced-motion: reduce) { .di-sync * { animation: none !important; transition: none !important; } }
+</style>
+<g class="spin">
+<path d="M4.1 10.6A8 8 0 0 1 19 8M19 3.5V8h-4.5"/>
+<path d="M19.9 13.4A8 8 0 0 1 5 16M5 20.5V16h4.5"/>
+</g>
+</svg></button>
+<div class="caption">
+<span class="number">21</span>
+<h2>sync</h2>
+<button class="copy" type="button" aria-label="Copy the sync icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">half a turn, which lands on the same picture.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="terminal">
+<button class="stage" type="button" aria-label="terminal: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-terminal" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-terminal { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-terminal * { transform-box: fill-box; transform-origin: center; }
+.di-terminal:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-terminal {
+  .prompt { animation: di-terminal-step calc(450 * var(--di-t)) ease-out; }
+  .caret { animation: di-terminal-blink calc(900 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-terminal-step { 45% { transform: translateX(2px); } }
+@keyframes di-terminal-blink { 20%, 60% { opacity: .1; } 40%, 80% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .di-terminal * { animation: none !important; transition: none !important; } }
+</style>
+<rect x="3" y="4" width="18" height="16" rx="2.5"/>
+<path class="prompt" d="M7.5 9l3 3-3 3"/>
+<path class="caret" d="M13.25 15h3.5"/>
+</svg></button>
+<div class="caption">
+<span class="number">22</span>
+<h2>terminal</h2>
+<button class="copy" type="button" aria-label="Copy the terminal icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the prompt steps forward and the caret blinks.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="trash">
+<button class="stage" type="button" aria-label="trash: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-trash" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-trash { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-trash * { transform-box: fill-box; transform-origin: center; }
+.di-trash .lid { transform-origin: 0 100%; }
+.di-trash:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-trash {
+  .lid { animation: di-trash-lift calc(750 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-trash-lift { 30%, 60% { transform: rotate(-11deg); } 82% { transform: rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .di-trash * { animation: none !important; transition: none !important; } }
+</style>
+<g class="lid">
+<path d="M9.5 3.75h5"/>
+<path d="M4 6.5h16"/>
+</g>
+<path d="M6 9.25l.75 9.15A2.25 2.25 0 0 0 9 20.5h6a2.25 2.25 0 0 0 2.25-2.1L18 9.25"/>
+<path d="M10 12.5v4.5M14 12.5v4.5"/>
+</svg></button>
+<div class="caption">
+<span class="number">23</span>
+<h2>trash</h2>
+<button class="copy" type="button" aria-label="Copy the trash icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the lid lifts on its hinge.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+<li class="plate" data-name="warning">
+<button class="stage" type="button" aria-label="warning: play the gesture"><svg xmlns="http://www.w3.org/2000/svg" class="di di-warning" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-warning { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-warning * { transform-box: fill-box; transform-origin: center; }
+.di-warning .rock { transform-origin: 50% 100%; }
+.di-warning:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-warning {
+  .rock { animation: di-warning-rock calc(600 * var(--di-t)) ease-in-out; }
+  .mark { animation: di-warning-jump calc(600 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-warning-rock { 20% { transform: rotate(-6deg); } 50% { transform: rotate(5deg); } 78% { transform: rotate(-2deg); } }
+@keyframes di-warning-jump { 35% { transform: translateY(-1.25px); } 65% { transform: translateY(.5px); } }
+@media (prefers-reduced-motion: reduce) { .di-warning * { animation: none !important; transition: none !important; } }
+</style>
+<g class="rock">
+<path d="M10.6 5.6Q12 3.1 13.4 5.6L20.6 18Q22 20.5 19.2 20.5H4.8Q2 20.5 3.4 18z"/>
+<path class="mark" d="M12 9.75v3.75M12 16.75h.01"/>
+</g>
+</svg></button>
+<div class="caption">
+<span class="number">24</span>
+<h2>warning</h2>
+<button class="copy" type="button" aria-label="Copy the warning icon" title="Copy SVG"><svg xmlns="http://www.w3.org/2000/svg" class="di di-copy" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="back" d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/>
+<g class="front"><g class="nudge">
+<rect x="9" y="9" width="12" height="12" rx="2.5"/>
+<path class="tick" d="M12 15.25l2.25 2.25 4-5" pathLength="1"/>
+</g></g>
+</svg></button>
+<p class="gesture">the sign rocks on its base and the mark jumps.</p>
+<p class="state none">one state</p>
+</div>
+</li>
+</ol>
+
+<div class="notes">
+<section>
+<p class="label">Step 1</p>
+<h2>Paste one icon</h2>
+<p>Press the copy button on a plate and paste the SVG into your markup. Its CSS travels inside it. Inside a link or a button, the gesture also plays on keyboard focus.</p>
+<pre><code>&lt;button aria-label="Lock"&gt;
+  &lt;svg class="di di-lock" …&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+</section>
+<section>
+<p class="label">Step 2</p>
+<h2>Theme it from CSS</h2>
+<p>The color is the text color. Size, stroke and speed are three custom properties, set on the icon or on any ancestor.</p>
+<pre><code>.toolbar {
+  color: rebeccapurple;
+  --di-size: 20px;   /* default 24px */
+  --di-stroke: 1.5;  /* default 1.75, in grid units */
+  --di-speed: 1.5;   /* default 1, higher is faster */
+}</code></pre>
+</section>
+<section>
+<p class="label">States</p>
+<h2>Flip it with one attribute</h2>
+<p>8 icons carry a second drawing. Any of these on the icon's parent turns it on: <code>aria-pressed="true"</code>, <code>aria-expanded="true"</code>, <code>aria-checked="true"</code>, <code>data-state="on"</code> or the class <code>di-on</code>.</p>
+<pre><code>&lt;button aria-pressed="true" aria-label="Lock"&gt;
+  &lt;svg class="di di-lock" …&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+</section>
+<section>
+<p class="label">Source</p>
+<h2>What one file looks like</h2>
+<p>This is the whole lock icon, exactly as stored in <code>icons/lock.svg</code>.</p>
+<pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" class="di di-lock" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+&lt;style>
+.di-lock { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-lock * { transform-box: fill-box; transform-origin: center; }
+.di-lock .shackle { transform-origin: 100% 100%; transition: transform calc(320 * var(--di-t)) cubic-bezier(.3, 1.5, .5, 1); }
+.di-lock:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-lock {
+  .shackle { transform: rotate(24deg); }
+}
+.di-lock:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-lock {
+  .tug { animation: di-lock-tug calc(600 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-lock-tug { 20%, 60% { transform: translateY(-1.25px); } 40%, 80% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .di-lock * { animation: none !important; transition: none !important; } }
+&lt;/style>
+&lt;g class="tug">
+&lt;path class="shackle" d="M8 8.25V7.5a4 4 0 0 1 8 0v.75"/>
+&lt;/g>
+&lt;rect x="4.5" y="11" width="15" height="10" rx="2.5"/>
+&lt;path d="M12 15.5v1"/>
+&lt;/svg></code></pre>
+</section>
+</div>
+</main>
+
+<footer>
+<span>Drawn from scratch on one grid. MIT License, © 2026 Noël Ruault.</span>
+<span>This page makes no network requests.</span>
+</footer>
+</div>
+
+<p class="status" role="status" aria-live="polite"></p>
+<script type="application/json" id="sources">{"bell":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-bell\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-bell { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-bell * { transform-box: fill-box; transform-origin: center; }\n.di-bell .swing { transform-origin: 50% 0; }\n.di-bell:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-bell {\n  .swing { animation: di-bell-swing calc(800 * var(--di-t)) ease-in-out; }\n  .clapper { animation: di-bell-clapper calc(800 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-bell-swing { 20% { transform: rotate(13deg); } 45% { transform: rotate(-10deg); } 70% { transform: rotate(6deg); } }\n@keyframes di-bell-clapper { 25% { transform: translateX(-2.25px); } 50% { transform: translateX(2px); } 75% { transform: translateX(-1px); } }\n@media (prefers-reduced-motion: reduce) { .di-bell * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cg class=\"swing\">\n\u003cpath d=\"M12 2.75V3\"/>\n\u003cpath d=\"M5.75 15.5C6.75 14 7 12.5 7 10.5a5 5 0 0 1 10 0c0 2 .25 3.5 1.25 5\"/>\n\u003cpath d=\"M4.5 18.25h15\"/>\n\u003c/g>\n\u003cpath class=\"clapper\" d=\"M10.75 21h2.5\"/>\n\u003c/svg>","bolt":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-bolt\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-bolt { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-bolt * { transform-box: fill-box; transform-origin: center; }\n.di-bolt:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-bolt {\n  .strike { animation: di-bolt-strike calc(600 * var(--di-t)) ease-out; }\n}\n@keyframes di-bolt-strike { 12% { transform: translateY(1.5px) scale(1.1); opacity: .35; } 28% { opacity: 1; } 42% { transform: translateY(0) scale(1.04); opacity: .5; } 58% { opacity: 1; } }\n@media (prefers-reduced-motion: reduce) { .di-bolt * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cpath class=\"strike\" d=\"M13.5 2.75L5 13.5h6l-.5 7.75L19 10.5h-6z\"/>\n\u003c/svg>","branch":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-branch\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-branch { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-branch * { transform-box: fill-box; transform-origin: center; }\n.di-branch:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-branch {\n  .base { animation: di-branch-pop calc(420 * var(--di-t)) ease-in-out; }\n  .head { animation: di-branch-pop calc(420 * var(--di-t)) ease-in-out calc(160 * var(--di-t)); }\n  .tip { animation: di-branch-pop calc(420 * var(--di-t)) ease-in-out calc(320 * var(--di-t)); }\n}\n@keyframes di-branch-pop { 45% { transform: scale(1.25); } }\n@media (prefers-reduced-motion: reduce) { .di-branch * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003ccircle class=\"head\" cx=\"6\" cy=\"5\" r=\"2\"/>\n\u003ccircle class=\"base\" cx=\"6\" cy=\"19\" r=\"2\"/>\n\u003ccircle class=\"tip\" cx=\"18\" cy=\"7\" r=\"2\"/>\n\u003cpath d=\"M6 9.75v4.5\"/>\n\u003cpath d=\"M18 11.75V12a7 7 0 0 1-7 7h-.25\"/>\n\u003c/svg>","calendar":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-calendar\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-calendar { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-calendar * { transform-box: fill-box; transform-origin: center; }\n.di-calendar:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-calendar {\n  .rings { animation: di-calendar-hop calc(400 * var(--di-t)) ease-in-out; }\n  .day1 { animation: di-calendar-day calc(380 * var(--di-t)) ease-in-out calc(100 * var(--di-t)); }\n  .day2 { animation: di-calendar-day calc(380 * var(--di-t)) ease-in-out calc(240 * var(--di-t)); }\n  .day3 { animation: di-calendar-day calc(380 * var(--di-t)) ease-in-out calc(380 * var(--di-t)); }\n}\n@keyframes di-calendar-hop { 45% { transform: translateY(-1px); } }\n@keyframes di-calendar-day { 45% { transform: translateY(-1.5px); } }\n@media (prefers-reduced-motion: reduce) { .di-calendar * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003crect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"14.5\" rx=\"2.5\"/>\n\u003cpath class=\"rings\" d=\"M8 2.75v1M16 2.75v1\"/>\n\u003cpath d=\"M7.5 11h9\"/>\n\u003cpath class=\"day1\" d=\"M8 16h.01\"/>\n\u003cpath class=\"day2\" d=\"M12 16h.01\"/>\n\u003cpath class=\"day3\" d=\"M16 16h.01\"/>\n\u003c/svg>","chart":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-chart\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-chart { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-chart * { transform-box: fill-box; transform-origin: 50% 100%; }\n.di-chart:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-chart {\n  .low { animation: di-chart-grow calc(520 * var(--di-t)) ease-in-out; }\n  .high { animation: di-chart-grow calc(520 * var(--di-t)) ease-in-out calc(110 * var(--di-t)); }\n  .mid { animation: di-chart-grow calc(520 * var(--di-t)) ease-in-out calc(220 * var(--di-t)); }\n}\n@keyframes di-chart-grow { 35% { transform: scaleY(.7); } 70% { transform: scaleY(1.06); } }\n@media (prefers-reduced-motion: reduce) { .di-chart * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003crect class=\"low\" x=\"3\" y=\"12.5\" width=\"4\" height=\"8.5\" rx=\"1.5\"/>\n\u003crect class=\"high\" x=\"10\" y=\"3\" width=\"4\" height=\"18\" rx=\"1.5\"/>\n\u003crect class=\"mid\" x=\"17\" y=\"8\" width=\"4\" height=\"13\" rx=\"1.5\"/>\n\u003c/svg>","check":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-check\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-check { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-check * { transform-box: fill-box; transform-origin: center; }\n.di-check .ring { transform-box: view-box; transform-origin: 12px 12px; }\n.di-check:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-check {\n  .ring { animation: di-check-ring calc(650 * var(--di-t)) ease-in-out; }\n  .tick { animation: di-check-land calc(650 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-check-ring { 40% { transform: rotate(-14deg); } 75% { transform: rotate(5deg); } }\n@keyframes di-check-land { 30% { transform: translate(-1px, -1.5px) scale(.9); } 60% { transform: translate(.25px, .5px) scale(1.06); } }\n@media (prefers-reduced-motion: reduce) { .di-check * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cpath class=\"ring\" d=\"M19.7 8.4A8.5 8.5 0 1 1 14.9 4\"/>\n\u003cpath class=\"tick\" d=\"M7.5 12l3.5 3.5L19 4\"/>\n\u003c/svg>","clock":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-clock\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-clock { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-clock * { transform-box: view-box; transform-origin: 12px 12px; }\n.di-clock:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-clock {\n  .minute { animation: di-clock-lap calc(900 * var(--di-t)) cubic-bezier(.5, 0, .2, 1.15); }\n  .hour { animation: di-clock-creep calc(900 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-clock-lap { to { transform: rotate(360deg); } }\n@keyframes di-clock-creep { 60% { transform: rotate(30deg); } }\n@media (prefers-reduced-motion: reduce) { .di-clock * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003ccircle cx=\"12\" cy=\"12\" r=\"8.5\"/>\n\u003cpath class=\"minute\" d=\"M12 6.75V12\"/>\n\u003cpath class=\"hour\" d=\"M12 12l3.25 1.75\"/>\n\u003c/svg>","code":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-code\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-code { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-code * { transform-box: fill-box; transform-origin: center; }\n.di-code:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-code {\n  .left { animation: di-code-left calc(600 * var(--di-t)) ease-in-out; }\n  .right { animation: di-code-right calc(600 * var(--di-t)) ease-in-out; }\n  .slash { animation: di-code-lean calc(600 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-code-left { 40% { transform: translateX(-1.5px); } }\n@keyframes di-code-right { 40% { transform: translateX(1.5px); } }\n@keyframes di-code-lean { 40% { transform: rotate(14deg); } 75% { transform: rotate(-4deg); } }\n@media (prefers-reduced-motion: reduce) { .di-code * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cpath class=\"left\" d=\"M7.5 7.5L3 12l4.5 4.5\"/>\n\u003cpath class=\"right\" d=\"M16.5 7.5L21 12l-4.5 4.5\"/>\n\u003cpath class=\"slash\" d=\"M13.75 5l-3.5 14\"/>\n\u003c/svg>","copy":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-copy\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-copy { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-copy * { transform-box: fill-box; transform-origin: center; }\n.di-copy :is(.back, .front) { transition: transform calc(260 * var(--di-t)) ease, opacity calc(260 * var(--di-t)) ease; }\n.di-copy .tick { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset calc(320 * var(--di-t)) ease, opacity calc(120 * var(--di-t)) ease; }\n.di-copy:is(.di-on, [data-state=\"on\"]),\n:is(.di-on, [data-state=\"on\"], [aria-pressed=\"true\"], [aria-expanded=\"true\"], [aria-checked=\"true\"]) > .di-copy {\n  .back { opacity: 0; transform: translate(3px, 3px); }\n  .front { transform: translate(-3px, -3px); }\n  .tick { opacity: 1; stroke-dashoffset: 0; }\n}\n.di-copy:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-copy {\n  .back { animation: di-copy-back calc(550 * var(--di-t)) ease-in-out; }\n  .nudge { animation: di-copy-front calc(550 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-copy-back { 45% { transform: translate(-1.25px, -1.25px); } }\n@keyframes di-copy-front { 45% { transform: translate(1px, 1px); } }\n@media (prefers-reduced-motion: reduce) { .di-copy * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cpath class=\"back\" d=\"M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6\"/>\n\u003cg class=\"front\">\u003cg class=\"nudge\">\n\u003crect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2.5\"/>\n\u003cpath class=\"tick\" d=\"M12 15.25l2.25 2.25 4-5\" pathLength=\"1\"/>\n\u003c/g>\u003c/g>\n\u003c/svg>","download":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-download\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-download { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-download * { transform-box: fill-box; transform-origin: center; }\n.di-download:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-download {\n  .arrow { animation: di-download-drop calc(700 * var(--di-t)) ease-in-out; }\n  .tray { animation: di-download-catch calc(700 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-download-drop { 25% { transform: translateY(-1.5px); } 55% { transform: translateY(3px); } 78% { transform: translateY(-.5px); } }\n@keyframes di-download-catch { 50% { transform: none; } 65% { transform: translateY(1.25px); } }\n@media (prefers-reduced-motion: reduce) { .di-download * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cpath class=\"arrow\" d=\"M12 3v10.5M7.5 9L12 13.5 16.5 9\"/>\n\u003cpath class=\"tray\" d=\"M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5\"/>\n\u003c/svg>","external":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-external\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-external { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-external * { transform-box: fill-box; transform-origin: center; }\n.di-external:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-external {\n  .arrow { animation: di-external-shoot calc(600 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-external-shoot { 28% { transform: translate(-1.25px, 1.25px); } 60% { transform: translate(1.5px, -1.5px); } }\n@media (prefers-reduced-motion: reduce) { .di-external * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cpath d=\"M10.5 5.5H6A2.5 2.5 0 0 0 3.5 8v10A2.5 2.5 0 0 0 6 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-4.5\"/>\n\u003cpath class=\"arrow\" d=\"M11 13l9.5-9.5M14 3.5h6.5V10\"/>\n\u003c/svg>","eye":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-eye\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-eye { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-eye * { transform-box: fill-box; transform-origin: center; }\n.di-eye :is(.open, .shut) { transition: transform calc(260 * var(--di-t)) ease, opacity calc(200 * var(--di-t)) ease; }\n.di-eye .shut { opacity: 0; transform: translateY(-3px); }\n.di-eye:is(.di-on, [data-state=\"on\"]),\n:is(.di-on, [data-state=\"on\"], [aria-pressed=\"true\"], [aria-expanded=\"true\"], [aria-checked=\"true\"]) > .di-eye {\n  .open { opacity: 0; transform: translateY(2px) scale(.9); }\n  .shut { opacity: 1; transform: none; }\n}\n.di-eye:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-eye {\n  .pupil { animation: di-eye-glance calc(800 * var(--di-t)) ease-in-out; }\n  .lashes { animation: di-eye-flutter calc(500 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-eye-glance { 25% { transform: translateX(-2.25px); } 65% { transform: translateX(2.25px); } }\n@keyframes di-eye-flutter { 30%, 70% { transform: translateY(-1px); } 50% { transform: none; } }\n@media (prefers-reduced-motion: reduce) { .di-eye * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cg class=\"open\">\n\u003cpath d=\"M2.5 12C5 7.5 8.5 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-6 6.5-9.5 6.5S5 16.5 2.5 12z\"/>\n\u003ccircle class=\"pupil\" cx=\"12\" cy=\"12\" r=\"2.75\"/>\n\u003c/g>\n\u003cg class=\"shut\">\n\u003cpath d=\"M3 10.5c2.5 3.5 5.5 5.5 9 5.5s6.5-2 9-5.5\"/>\n\u003cpath class=\"lashes\" d=\"M12 18.75v1.5M6.4 16.7l-.9 1.3M17.6 16.7l.9 1.3\"/>\n\u003c/g>\n\u003c/svg>","folder":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-folder\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-folder { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-folder * { transform-box: fill-box; transform-origin: 50% 100%; }\n.di-folder:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-folder {\n  .front { animation: di-folder-open calc(700 * var(--di-t)) ease-in-out; }\n  .tab { animation: di-folder-tab calc(700 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-folder-open { 35%, 60% { transform: skewX(-12deg) scaleY(.86); } }\n@keyframes di-folder-tab { 35%, 60% { transform: translateY(-.75px); } }\n@media (prefers-reduced-motion: reduce) { .di-folder * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cpath class=\"tab\" d=\"M4.5 6.75V6A1.5 1.5 0 0 1 6 4.5h3l2 2.25h8.5\"/>\n\u003crect class=\"front\" x=\"3.5\" y=\"9.5\" width=\"17\" height=\"11\" rx=\"2.5\"/>\n\u003c/svg>","heart":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-heart\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-heart { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-heart * { transform-box: fill-box; transform-origin: center; }\n.di-heart .fill { opacity: 0; transform: scale(.2); transition: transform calc(320 * var(--di-t)) cubic-bezier(.3, 1.5, .5, 1), opacity calc(160 * var(--di-t)) ease; }\n.di-heart:is(.di-on, [data-state=\"on\"]),\n:is(.di-on, [data-state=\"on\"], [aria-pressed=\"true\"], [aria-expanded=\"true\"], [aria-checked=\"true\"]) > .di-heart {\n  .fill { opacity: 1; transform: none; }\n}\n.di-heart:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-heart {\n  .beat { animation: di-heart-beat calc(700 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-heart-beat { 18% { transform: scale(1.16); } 36% { transform: scale(.97); } 54% { transform: scale(1.1); } }\n@media (prefers-reduced-motion: reduce) { .di-heart * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cg class=\"beat\">\n\u003cpath d=\"M12 20.5S3.5 15.5 3.5 9.25A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8.5 2.05C20.5 15.5 12 20.5 12 20.5z\"/>\n\u003cpath class=\"fill\" fill=\"currentColor\" d=\"M12 20.5S3.5 15.5 3.5 9.25A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8.5 2.05C20.5 15.5 12 20.5 12 20.5z\"/>\n\u003c/g>\n\u003c/svg>","lock":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-lock\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-lock { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-lock * { transform-box: fill-box; transform-origin: center; }\n.di-lock .shackle { transform-origin: 100% 100%; transition: transform calc(320 * var(--di-t)) cubic-bezier(.3, 1.5, .5, 1); }\n.di-lock:is(.di-on, [data-state=\"on\"]),\n:is(.di-on, [data-state=\"on\"], [aria-pressed=\"true\"], [aria-expanded=\"true\"], [aria-checked=\"true\"]) > .di-lock {\n  .shackle { transform: rotate(24deg); }\n}\n.di-lock:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-lock {\n  .tug { animation: di-lock-tug calc(600 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-lock-tug { 20%, 60% { transform: translateY(-1.25px); } 40%, 80% { transform: none; } }\n@media (prefers-reduced-motion: reduce) { .di-lock * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cg class=\"tug\">\n\u003cpath class=\"shackle\" d=\"M8 8.25V7.5a4 4 0 0 1 8 0v.75\"/>\n\u003c/g>\n\u003crect x=\"4.5\" y=\"11\" width=\"15\" height=\"10\" rx=\"2.5\"/>\n\u003cpath d=\"M12 15.5v1\"/>\n\u003c/svg>","menu":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-menu\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-menu { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-menu * { transform-box: fill-box; transform-origin: center; }\n.di-menu :is(.top, .middle, .bottom) { transition: transform calc(320 * var(--di-t)) cubic-bezier(.4, 0, .2, 1.2), opacity calc(160 * var(--di-t)) ease; }\n.di-menu:is(.di-on, [data-state=\"on\"]),\n:is(.di-on, [data-state=\"on\"], [aria-pressed=\"true\"], [aria-expanded=\"true\"], [aria-checked=\"true\"]) > .di-menu {\n  .top { transform: translateY(5.5px) rotate(45deg); }\n  .middle { opacity: 0; transform: translateX(-4px); }\n  .bottom { transform: translateY(-5.5px) rotate(-45deg); }\n}\n.di-menu:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-menu {\n  .top path { animation: di-menu-slide calc(420 * var(--di-t)) ease-in-out; }\n  .middle path { animation: di-menu-slide calc(420 * var(--di-t)) ease-in-out calc(90 * var(--di-t)); }\n  .bottom path { animation: di-menu-slide calc(420 * var(--di-t)) ease-in-out calc(180 * var(--di-t)); }\n}\n@keyframes di-menu-slide { 45% { transform: translateX(2.25px); } }\n@media (prefers-reduced-motion: reduce) { .di-menu * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cg class=\"top\">\u003cpath d=\"M4 6.5h16\"/>\u003c/g>\n\u003cg class=\"middle\">\u003cpath d=\"M4 12h10.5\"/>\u003c/g>\n\u003cg class=\"bottom\">\u003cpath d=\"M4 17.5h16\"/>\u003c/g>\n\u003c/svg>","play":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-play\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-play { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-play * { transform-box: fill-box; transform-origin: center; }\n.di-play .go, .di-play .hold { transition: transform calc(280 * var(--di-t)) ease, opacity calc(200 * var(--di-t)) ease; }\n.di-play .hold { opacity: 0; transform: rotate(-90deg) scale(.6); }\n.di-play:is(.di-on, [data-state=\"on\"]),\n:is(.di-on, [data-state=\"on\"], [aria-pressed=\"true\"], [aria-expanded=\"true\"], [aria-checked=\"true\"]) > .di-play {\n  .go { opacity: 0; transform: rotate(90deg) scale(.6); }\n  .hold { opacity: 1; transform: none; }\n}\n.di-play:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-play {\n  .press { animation: di-play-press calc(500 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-play-press { 30% { transform: scale(.9); } 65% { transform: scale(1.1); } }\n@media (prefers-reduced-motion: reduce) { .di-play * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cg class=\"press\">\n\u003cpath class=\"go\" d=\"M8.5 5L19 12 8.5 19z\"/>\n\u003cpath class=\"hold\" d=\"M8.5 5.5v13M15.5 5.5v13\"/>\n\u003c/g>\n\u003c/svg>","search":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-search\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-search { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-search * { transform-box: fill-box; transform-origin: center; }\n.di-search .glint { transform-box: view-box; transform-origin: 10.5px 10.5px; }\n.di-search:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-search {\n  .scan { animation: di-search-scan calc(900 * var(--di-t)) ease-in-out; }\n  .glint { animation: di-search-glint calc(900 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-search-scan { 25% { transform: translate(-1.5px, -1px); } 50% { transform: translate(1px, -1.5px); } 75% { transform: translate(1.25px, 1px); } }\n@keyframes di-search-glint { to { transform: rotate(360deg); } }\n@media (prefers-reduced-motion: reduce) { .di-search * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cg class=\"scan\">\n\u003ccircle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/>\n\u003cpath class=\"glint\" d=\"M7.5 10.5a3 3 0 0 1 3-3\"/>\n\u003cpath d=\"M17.1 17.1L21 21\"/>\n\u003c/g>\n\u003c/svg>","star":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-star\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-star { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-star * { transform-box: view-box; transform-origin: 12px 12.75px; }\n.di-star .fill { opacity: 0; transform: scale(.2); transition: transform calc(320 * var(--di-t)) cubic-bezier(.3, 1.5, .5, 1), opacity calc(160 * var(--di-t)) ease; }\n.di-star:is(.di-on, [data-state=\"on\"]),\n:is(.di-on, [data-state=\"on\"], [aria-pressed=\"true\"], [aria-expanded=\"true\"], [aria-checked=\"true\"]) > .di-star {\n  .fill { opacity: 1; transform: none; }\n}\n.di-star:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-star {\n  .spin { animation: di-star-spin calc(700 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-star-spin { 50% { transform: rotate(36deg) scale(.88); } to { transform: rotate(72deg); } }\n@media (prefers-reduced-motion: reduce) { .di-star * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cg class=\"spin\">\n\u003cpath d=\"M12 3.5l2.41 5.93 6.39.46-4.9 4.13 1.54 6.21L12 16.85l-5.44 3.38 1.54-6.21-4.9-4.13 6.39-.46z\"/>\n\u003cpath class=\"fill\" fill=\"currentColor\" d=\"M12 3.5l2.41 5.93 6.39.46-4.9 4.13 1.54 6.21L12 16.85l-5.44 3.38 1.54-6.21-4.9-4.13 6.39-.46z\"/>\n\u003c/g>\n\u003c/svg>","sun":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-sun\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-sun { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-sun * { transform-box: fill-box; transform-origin: center; }\n.di-sun :is(.rays, .core, .moon) { transition: transform calc(380 * var(--di-t)) ease, opacity calc(260 * var(--di-t)) ease; }\n.di-sun .moon { opacity: 0; transform: rotate(70deg) scale(.5); }\n.di-sun:is(.di-on, [data-state=\"on\"]),\n:is(.di-on, [data-state=\"on\"], [aria-pressed=\"true\"], [aria-expanded=\"true\"], [aria-checked=\"true\"]) > .di-sun {\n  .rays { opacity: 0; transform: rotate(-60deg) scale(.4); }\n  .core { opacity: 0; transform: scale(.3); }\n  .moon { opacity: 1; transform: none; }\n}\n.di-sun:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-sun {\n  .turn { animation: di-sun-turn calc(650 * var(--di-t)) cubic-bezier(.5, 0, .2, 1.3); }\n  .rock { animation: di-sun-rock calc(650 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-sun-turn { to { transform: rotate(45deg); } }\n@keyframes di-sun-rock { 35% { transform: rotate(-16deg); } 70% { transform: rotate(8deg); } }\n@media (prefers-reduced-motion: reduce) { .di-sun * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003ccircle class=\"core\" cx=\"12\" cy=\"12\" r=\"4\"/>\n\u003cg class=\"turn\">\n\u003cpath class=\"rays\" d=\"M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M16.95 7.05l1.77-1.77M7.05 7.05L5.28 5.28M7.05 16.95l-1.77 1.77M16.95 16.95l1.77 1.77\"/>\n\u003c/g>\n\u003cg class=\"rock\">\n\u003cpath class=\"moon\" d=\"M19.7 15.6A8.5 8.5 0 1 1 8.4 4.3a8.5 8.5 0 0 0 11.3 11.3z\"/>\n\u003c/g>\n\u003c/svg>","sync":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-sync\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-sync { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-sync * { transform-box: fill-box; transform-origin: center; }\n.di-sync .spin { transform-box: view-box; transform-origin: 12px 12px; }\n.di-sync:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-sync {\n  .spin { animation: di-sync-spin calc(700 * var(--di-t)) cubic-bezier(.5, 0, .2, 1.25); }\n}\n@keyframes di-sync-spin { to { transform: rotate(180deg); } }\n@media (prefers-reduced-motion: reduce) { .di-sync * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cg class=\"spin\">\n\u003cpath d=\"M4.1 10.6A8 8 0 0 1 19 8M19 3.5V8h-4.5\"/>\n\u003cpath d=\"M19.9 13.4A8 8 0 0 1 5 16M5 20.5V16h4.5\"/>\n\u003c/g>\n\u003c/svg>","terminal":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-terminal\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-terminal { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-terminal * { transform-box: fill-box; transform-origin: center; }\n.di-terminal:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-terminal {\n  .prompt { animation: di-terminal-step calc(450 * var(--di-t)) ease-out; }\n  .caret { animation: di-terminal-blink calc(900 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-terminal-step { 45% { transform: translateX(2px); } }\n@keyframes di-terminal-blink { 20%, 60% { opacity: .1; } 40%, 80% { opacity: 1; } }\n@media (prefers-reduced-motion: reduce) { .di-terminal * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003crect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/>\n\u003cpath class=\"prompt\" d=\"M7.5 9l3 3-3 3\"/>\n\u003cpath class=\"caret\" d=\"M13.25 15h3.5\"/>\n\u003c/svg>","trash":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-trash\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-trash { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-trash * { transform-box: fill-box; transform-origin: center; }\n.di-trash .lid { transform-origin: 0 100%; }\n.di-trash:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-trash {\n  .lid { animation: di-trash-lift calc(750 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-trash-lift { 30%, 60% { transform: rotate(-11deg); } 82% { transform: rotate(2deg); } }\n@media (prefers-reduced-motion: reduce) { .di-trash * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cg class=\"lid\">\n\u003cpath d=\"M9.5 3.75h5\"/>\n\u003cpath d=\"M4 6.5h16\"/>\n\u003c/g>\n\u003cpath d=\"M6 9.25l.75 9.15A2.25 2.25 0 0 0 9 20.5h6a2.25 2.25 0 0 0 2.25-2.1L18 9.25\"/>\n\u003cpath d=\"M10 12.5v4.5M14 12.5v4.5\"/>\n\u003c/svg>","warning":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" class=\"di di-warning\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n\u003cstyle>\n.di-warning { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }\n.di-warning * { transform-box: fill-box; transform-origin: center; }\n.di-warning .rock { transform-origin: 50% 100%; }\n.di-warning:is(:hover, :focus-visible, .di-run),\n:is(a, button, summary, label, [role=\"button\"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-warning {\n  .rock { animation: di-warning-rock calc(600 * var(--di-t)) ease-in-out; }\n  .mark { animation: di-warning-jump calc(600 * var(--di-t)) ease-in-out; }\n}\n@keyframes di-warning-rock { 20% { transform: rotate(-6deg); } 50% { transform: rotate(5deg); } 78% { transform: rotate(-2deg); } }\n@keyframes di-warning-jump { 35% { transform: translateY(-1.25px); } 65% { transform: translateY(.5px); } }\n@media (prefers-reduced-motion: reduce) { .di-warning * { animation: none !important; transition: none !important; } }\n\u003c/style>\n\u003cg class=\"rock\">\n\u003cpath d=\"M10.6 5.6Q12 3.1 13.4 5.6L20.6 18Q22 20.5 19.2 20.5H4.8Q2 20.5 3.4 18z\"/>\n\u003cpath class=\"mark\" d=\"M12 9.75v3.75M12 16.75h.01\"/>\n\u003c/g>\n\u003c/svg>"}</script>
+<script>
+const root = document.documentElement;
+const sources = JSON.parse(document.getElementById("sources").textContent);
+const status = document.querySelector(".status");
+
+const sliders = {
+  size: (value) => ["--stage-size", `${value}px`, `${value} px`],
+  stroke: (value) => ["--di-stroke", value, value],
+  speed: (value) => ["--di-speed", value, `${value}×`],
+};
+for (const input of document.querySelectorAll('input[type="range"]')) {
+  const apply = () => {
+    const [property, value, label] = sliders[input.name](input.value);
+    root.style.setProperty(property, value);
+    input.nextElementSibling.textContent = label;
+  };
+  input.addEventListener("input", apply);
+  apply();
+}
+
+const theme = document.getElementById("theme");
+const showTheme = () => {
+  const dark = root.dataset.theme === "dark";
+  theme.setAttribute("aria-pressed", String(dark));
+  theme.lastElementChild.textContent = dark ? "dark" : "light";
+};
+theme.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  showTheme();
+});
+showTheme();
+
+const states = document.getElementById("states");
+states.addEventListener("click", () => {
+  const on = states.getAttribute("aria-pressed") !== "true";
+  states.setAttribute("aria-pressed", String(on));
+  for (const stage of document.querySelectorAll(".stage[aria-pressed]")) stage.setAttribute("aria-pressed", String(on));
+});
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // The async clipboard is refused on some file:// pages; the selection route still works there.
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.append(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
+}
+
+let statusTimer;
+function announce(message) {
+  status.textContent = message;
+  status.classList.add("shown");
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => status.classList.remove("shown"), 1600);
+}
+
+document.querySelector(".sheet").addEventListener("click", async (event) => {
+  const stage = event.target.closest(".stage");
+  if (stage) {
+    if (stage.hasAttribute("aria-pressed")) {
+      stage.setAttribute("aria-pressed", String(stage.getAttribute("aria-pressed") !== "true"));
+      return;
+    }
+    // A CSS animation restarts only on a new element, so a click swaps in a copy of the icon and plays it once more.
+    const icon = stage.querySelector("svg");
+    const fresh = icon.cloneNode(true);
+    fresh.classList.add("di-run");
+    icon.replaceWith(fresh);
+    return;
+  }
+  const copy = event.target.closest(".copy");
+  if (copy) {
+    const name = copy.closest(".plate").dataset.name;
+    await copyText(sources[name]);
+    const icon = copy.querySelector("svg");
+    icon.dataset.state = "on";
+    setTimeout(() => delete icon.dataset.state, 1600);
+    announce(`${name}.svg copied`);
+  }
+});
+</script>
+</body>
+</html>

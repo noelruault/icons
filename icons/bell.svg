@@ -1,0 +1,22 @@
+<!-- bell | gesture: it swings from its hook and the clapper lags behind -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-bell" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-bell { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-bell * { transform-box: fill-box; transform-origin: center; }
+.di-bell .swing { transform-origin: 50% 0; }
+.di-bell:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-bell {
+  .swing { animation: di-bell-swing calc(800 * var(--di-t)) ease-in-out; }
+  .clapper { animation: di-bell-clapper calc(800 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-bell-swing { 20% { transform: rotate(13deg); } 45% { transform: rotate(-10deg); } 70% { transform: rotate(6deg); } }
+@keyframes di-bell-clapper { 25% { transform: translateX(-2.25px); } 50% { transform: translateX(2px); } 75% { transform: translateX(-1px); } }
+@media (prefers-reduced-motion: reduce) { .di-bell * { animation: none !important; transition: none !important; } }
+</style>
+<g class="swing">
+<path d="M12 2.75V3"/>
+<path d="M5.75 15.5C6.75 14 7 12.5 7 10.5a5 5 0 0 1 10 0c0 2 .25 3.5 1.25 5"/>
+<path d="M4.5 18.25h15"/>
+</g>
+<path class="clapper" d="M10.75 21h2.5"/>
+</svg>

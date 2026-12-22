@@ -1,0 +1,14 @@
+<!-- bolt | gesture: it strikes, flickering twice -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-bolt" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-bolt { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-bolt * { transform-box: fill-box; transform-origin: center; }
+.di-bolt:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-bolt {
+  .strike { animation: di-bolt-strike calc(600 * var(--di-t)) ease-out; }
+}
+@keyframes di-bolt-strike { 12% { transform: translateY(1.5px) scale(1.1); opacity: .35; } 28% { opacity: 1; } 42% { transform: translateY(0) scale(1.04); opacity: .5; } 58% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .di-bolt * { animation: none !important; transition: none !important; } }
+</style>
+<path class="strike" d="M13.5 2.75L5 13.5h6l-.5 7.75L19 10.5h-6z"/>
+</svg>

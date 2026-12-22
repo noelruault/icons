@@ -1,0 +1,20 @@
+<!-- warning | gesture: the sign rocks on its base and the mark jumps -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-warning" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-warning { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-warning * { transform-box: fill-box; transform-origin: center; }
+.di-warning .rock { transform-origin: 50% 100%; }
+.di-warning:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-warning {
+  .rock { animation: di-warning-rock calc(600 * var(--di-t)) ease-in-out; }
+  .mark { animation: di-warning-jump calc(600 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-warning-rock { 20% { transform: rotate(-6deg); } 50% { transform: rotate(5deg); } 78% { transform: rotate(-2deg); } }
+@keyframes di-warning-jump { 35% { transform: translateY(-1.25px); } 65% { transform: translateY(.5px); } }
+@media (prefers-reduced-motion: reduce) { .di-warning * { animation: none !important; transition: none !important; } }
+</style>
+<g class="rock">
+<path d="M10.6 5.6Q12 3.1 13.4 5.6L20.6 18Q22 20.5 19.2 20.5H4.8Q2 20.5 3.4 18z"/>
+<path class="mark" d="M12 9.75v3.75M12 16.75h.01"/>
+</g>
+</svg>

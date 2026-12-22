@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>icons: {{count}} stencil-cut icons that move</title>
+<meta name="description" content="{{count}} original SVG icons with a hover gesture, state changes and theming, in plain CSS. No dependencies, no JavaScript, one file per icon.">
+<script>
+// Runs before first paint so a dark-mode visitor never sees a light flash.
+if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+</script>
+<style>
+:root {
+  --paper: #f2eee4; --panel: #faf7f0; --ink: #18160f; --soft: #6b6557; --rule: #18160f2e; --grid: #18160f0d; --accent: #d6401c;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --stage-size: 56px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: #0e1f30; --panel: #13283c; --ink: #e9f1f8; --soft: #8ea6bb; --rule: #e9f1f83d; --grid: #e9f1f80f; --accent: #ffb84d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); font: 13px/1.5 var(--mono);
+  background: var(--paper) linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+}
+.page { max-width: 78rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p, ol { margin: 0; padding: 0; }
+.label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+
+.masthead { display: flex; flex-wrap: wrap; gap: 2.5rem 4rem; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; }
+.masthead h1 { font-size: clamp(3rem, 9vw, 6.75rem); line-height: .88; letter-spacing: -.07em; font-weight: 800; margin: 1rem 0 1.5rem -.06em; }
+.masthead h1 em { font-style: normal; color: var(--accent); }
+.lede { max-width: 34rem; font-size: 14px; }
+/* The dimension line under the title: the drawing rules, written the way a drawing states them. */
+.rules { display: flex; flex-wrap: wrap; margin-top: 1.5rem; border-top: 1.5px solid var(--ink); max-width: 34rem; }
+.rules span { flex: 1 0 auto; padding: .4rem .75rem .4rem 0; margin-right: .75rem; position: relative; }
+.rules span::before { content: ""; position: absolute; left: 0; top: -5px; height: 9px; border-left: 1.5px solid var(--ink); }
+.rules b { display: block; font-size: 15px; }
+
+/* Title block, as in the corner of an engineering drawing. */
+.block { flex: 0 1 25rem; border: 1.5px solid var(--ink); background: var(--panel); }
+.block > * { display: flex; align-items: center; gap: .75rem; padding: .55rem .8rem; border-bottom: 1px solid var(--rule); min-height: 2.6rem; }
+.block > :last-child { border-bottom: 0; }
+.block .label { flex: 0 0 4.2rem; }
+.block input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.block output { flex: 0 0 3.6rem; text-align: right; font-weight: 700; }
+.block .switch { display: inline-flex; align-items: center; gap: .6rem; padding: .25rem .6rem; border: 1px solid var(--rule); --di-size: 18px; white-space: nowrap; }
+.block .switch:hover, .block .switch[aria-pressed="true"] { border-color: var(--ink); }
+.block .buttons { justify-content: space-between; flex-wrap: wrap; }
+
+.sheet { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); border-top: 1.5px solid var(--ink); border-left: 1px solid var(--rule); background: var(--panel); }
+.plate { display: flex; flex-direction: column; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.stage {
+  --di-size: var(--stage-size); --mark: var(--rule);
+  display: grid; place-items: center; width: 100%; min-height: 9.5rem; position: relative;
+  /* Crop marks in the four corners, drawn as eight one-pixel gradients so no image is needed. */
+  background:
+    linear-gradient(var(--mark), var(--mark)) 10px 10px / 9px 1px, linear-gradient(var(--mark), var(--mark)) 10px 10px / 1px 9px,
+    linear-gradient(var(--mark), var(--mark)) calc(100% - 10px) 10px / 9px 1px, linear-gradient(var(--mark), var(--mark)) calc(100% - 10px) 10px / 1px 9px,
+    linear-gradient(var(--mark), var(--mark)) 10px calc(100% - 10px) / 9px 1px, linear-gradient(var(--mark), var(--mark)) 10px calc(100% - 10px) / 1px 9px,
+    linear-gradient(var(--mark), var(--mark)) calc(100% - 10px) calc(100% - 10px) / 9px 1px, linear-gradient(var(--mark), var(--mark)) calc(100% - 10px) calc(100% - 10px) / 1px 9px;
+  background-repeat: no-repeat;
+}
+.stage:hover, .stage:focus-visible { --mark: var(--accent); }
+.stage[aria-pressed="true"] { color: var(--accent); }
+.caption { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .1rem .6rem; padding: .7rem .8rem .8rem; border-top: 1px solid var(--rule); flex: 1; align-content: start; }
+.number { color: var(--soft); font-size: 11px; }
+.caption h2 { font-size: 14px; font-weight: 700; }
+.copy { --di-size: 18px; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid var(--rule); color: var(--soft); }
+.copy:hover, .copy:focus-visible { color: var(--ink); border-color: var(--ink); }
+.copy:has([data-state="on"]) { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+.gesture { grid-column: 1 / -1; color: var(--soft); font-size: 12px; line-height: 1.4; margin-top: .3rem; }
+.state { grid-column: 1 / -1; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-top: .5rem; display: flex; gap: .4rem; color: var(--soft); }
+.state.none { opacity: .55; }
+.state span + span::before { content: "→ "; color: var(--soft); font-weight: 400; }
+.stage[aria-pressed="false"] + .caption .state span:first-child,
+.stage[aria-pressed="true"] + .caption .state span:last-child { color: var(--accent); font-weight: 700; }
+
+.notes { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 3.5rem; }
+.notes section { flex: 1 1 19rem; min-width: 0; border-top: 1.5px solid var(--ink); padding-top: .8rem; }
+.notes h2 { font-size: 15px; margin: .2rem 0 .5rem; }
+.notes p { color: var(--soft); margin-bottom: .8rem; }
+.notes code { color: var(--ink); }
+pre { margin: 0; padding: .8rem; border: 1px solid var(--rule); background: var(--panel); font: 12px/1.55 var(--mono); overflow-x: auto; max-height: 15rem; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: .8rem; border-top: 1px solid var(--rule); color: var(--soft); }
+.status { position: fixed; left: 50%; bottom: 1.5rem; translate: -50% 0; padding: .5rem .9rem; background: var(--ink); color: var(--paper); font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.status.shown { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .status { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+<div>
+<p class="label">Sheet 1 of 1 · {{count}} parts · MIT</p>
+<h1>icons<br>that move<em>.</em></h1>
+<p class="lede">{{count}} original icons, cut like a stencil: the parts never touch, so every part can move on its own. Hover or focus one to see its gesture; click one with a second state to flip it. Plain SVG and CSS, one file per icon, nothing to install.</p>
+<p class="rules"><span><b>24 × 24</b>grid</span><span><b>1.75</b>stroke</span><span><b>round</b>caps, joins</span><span><b>2.75</b>gap between parts</span></p>
+</div>
+
+<div class="block" role="group" aria-label="Drawing controls">
+<label><span class="label">Size</span><input type="range" name="size" min="16" max="96" step="8" value="56"><output>56 px</output></label>
+<label><span class="label">Stroke</span><input type="range" name="stroke" min="1" max="2.5" step="0.25" value="1.75"><output>1.75</output></label>
+<label><span class="label">Speed</span><input type="range" name="speed" min="0.25" max="3" step="0.25" value="1"><output>1×</output></label>
+<div class="buttons">
+<span class="label">Sheet</span>
+<button class="switch" id="theme" type="button" aria-pressed="false">{{sun-icon}}<span>light</span></button>
+<button class="switch" id="states" type="button" aria-pressed="false">{{play-icon}}<span>flip {{stateful}} states</span></button>
+</div>
+</div>
+</header>
+
+<main>
+<ol class="sheet">
+{{plates}}
+</ol>
+
+<div class="notes">
+<section>
+<p class="label">Step 1</p>
+<h2>Paste one icon</h2>
+<p>Press the copy button on a plate and paste the SVG into your markup. Its CSS travels inside it. Inside a link or a button, the gesture also plays on keyboard focus.</p>
+<pre><code>&lt;button aria-label="Lock"&gt;
+  &lt;svg class="di di-lock" …&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+</section>
+<section>
+<p class="label">Step 2</p>
+<h2>Theme it from CSS</h2>
+<p>The color is the text color. Size, stroke and speed are three custom properties, set on the icon or on any ancestor.</p>
+<pre><code>.toolbar {
+  color: rebeccapurple;
+  --di-size: 20px;   /* default 24px */
+  --di-stroke: 1.5;  /* default 1.75, in grid units */
+  --di-speed: 1.5;   /* default 1, higher is faster */
+}</code></pre>
+</section>
+<section>
+<p class="label">States</p>
+<h2>Flip it with one attribute</h2>
+<p>{{stateful}} icons carry a second drawing. Any of these on the icon's parent turns it on: <code>aria-pressed="true"</code>, <code>aria-expanded="true"</code>, <code>aria-checked="true"</code>, <code>data-state="on"</code> or the class <code>di-on</code>.</p>
+<pre><code>&lt;button aria-pressed="true" aria-label="Lock"&gt;
+  &lt;svg class="di di-lock" …&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+</section>
+<section>
+<p class="label">Source</p>
+<h2>What one file looks like</h2>
+<p>This is the whole lock icon, exactly as stored in <code>icons/lock.svg</code>.</p>
+<pre><code>{{example-source}}</code></pre>
+</section>
+</div>
+</main>
+
+<footer>
+<span>Drawn from scratch on one grid. MIT License, © 2026 Noël Ruault.</span>
+<span>This page makes no network requests.</span>
+</footer>
+</div>
+
+<p class="status" role="status" aria-live="polite"></p>
+<script type="application/json" id="sources">{{sources}}</script>
+<script>
+const root = document.documentElement;
+const sources = JSON.parse(document.getElementById("sources").textContent);
+const status = document.querySelector(".status");
+
+const sliders = {
+  size: (value) => ["--stage-size", `${value}px`, `${value} px`],
+  stroke: (value) => ["--di-stroke", value, value],
+  speed: (value) => ["--di-speed", value, `${value}×`],
+};
+for (const input of document.querySelectorAll('input[type="range"]')) {
+  const apply = () => {
+    const [property, value, label] = sliders[input.name](input.value);
+    root.style.setProperty(property, value);
+    input.nextElementSibling.textContent = label;
+  };
+  input.addEventListener("input", apply);
+  apply();
+}
+
+const theme = document.getElementById("theme");
+const showTheme = () => {
+  const dark = root.dataset.theme === "dark";
+  theme.setAttribute("aria-pressed", String(dark));
+  theme.lastElementChild.textContent = dark ? "dark" : "light";
+};
+theme.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  showTheme();
+});
+showTheme();
+
+const states = document.getElementById("states");
+states.addEventListener("click", () => {
+  const on = states.getAttribute("aria-pressed") !== "true";
+  states.setAttribute("aria-pressed", String(on));
+  for (const stage of document.querySelectorAll(".stage[aria-pressed]")) stage.setAttribute("aria-pressed", String(on));
+});
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // The async clipboard is refused on some file:// pages; the selection route still works there.
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.append(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
+}
+
+let statusTimer;
+function announce(message) {
+  status.textContent = message;
+  status.classList.add("shown");
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => status.classList.remove("shown"), 1600);
+}
+
+document.querySelector(".sheet").addEventListener("click", async (event) => {
+  const stage = event.target.closest(".stage");
+  if (stage) {
+    if (stage.hasAttribute("aria-pressed")) {
+      stage.setAttribute("aria-pressed", String(stage.getAttribute("aria-pressed") !== "true"));
+      return;
+    }
+    // A CSS animation restarts only on a new element, so a click swaps in a copy of the icon and plays it once more.
+    const icon = stage.querySelector("svg");
+    const fresh = icon.cloneNode(true);
+    fresh.classList.add("di-run");
+    icon.replaceWith(fresh);
+    return;
+  }
+  const copy = event.target.closest(".copy");
+  if (copy) {
+    const name = copy.closest(".plate").dataset.name;
+    await copyText(sources[name]);
+    const icon = copy.querySelector("svg");
+    icon.dataset.state = "on";
+    setTimeout(() => delete icon.dataset.state, 1600);
+    announce(`${name}.svg copied`);
+  }
+});
+</script>
+</body>
+</html>

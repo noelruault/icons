@@ -1,0 +1,23 @@
+<!-- lock | gesture: a tug on the shackle | state: locked → unlocked -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-lock" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-lock { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-lock * { transform-box: fill-box; transform-origin: center; }
+.di-lock .shackle { transform-origin: 100% 100%; transition: transform calc(320 * var(--di-t)) cubic-bezier(.3, 1.5, .5, 1); }
+.di-lock:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-lock {
+  .shackle { transform: rotate(24deg); }
+}
+.di-lock:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-lock {
+  .tug { animation: di-lock-tug calc(600 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-lock-tug { 20%, 60% { transform: translateY(-1.25px); } 40%, 80% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .di-lock * { animation: none !important; transition: none !important; } }
+</style>
+<g class="tug">
+<path class="shackle" d="M8 8.25V7.5a4 4 0 0 1 8 0v.75"/>
+</g>
+<rect x="4.5" y="11" width="15" height="10" rx="2.5"/>
+<path d="M12 15.5v1"/>
+</svg>

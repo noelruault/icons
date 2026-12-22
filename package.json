@@ -1,0 +1,11 @@
+{
+  "name": "icons",
+  "description": "Original SVG icons with a hover gesture, state changes and theming, in plain CSS.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build.ts",
+    "test": "bun test"
+  }
+}

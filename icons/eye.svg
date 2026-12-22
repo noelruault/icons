@@ -1,0 +1,30 @@
+<!-- eye | gesture: a glance left and right | state: visible → hidden -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-eye" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-eye { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-eye * { transform-box: fill-box; transform-origin: center; }
+.di-eye :is(.open, .shut) { transition: transform calc(260 * var(--di-t)) ease, opacity calc(200 * var(--di-t)) ease; }
+.di-eye .shut { opacity: 0; transform: translateY(-3px); }
+.di-eye:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-eye {
+  .open { opacity: 0; transform: translateY(2px) scale(.9); }
+  .shut { opacity: 1; transform: none; }
+}
+.di-eye:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-eye {
+  .pupil { animation: di-eye-glance calc(800 * var(--di-t)) ease-in-out; }
+  .lashes { animation: di-eye-flutter calc(500 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-eye-glance { 25% { transform: translateX(-2.25px); } 65% { transform: translateX(2.25px); } }
+@keyframes di-eye-flutter { 30%, 70% { transform: translateY(-1px); } 50% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .di-eye * { animation: none !important; transition: none !important; } }
+</style>
+<g class="open">
+<path d="M2.5 12C5 7.5 8.5 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-6 6.5-9.5 6.5S5 16.5 2.5 12z"/>
+<circle class="pupil" cx="12" cy="12" r="2.75"/>
+</g>
+<g class="shut">
+<path d="M3 10.5c2.5 3.5 5.5 5.5 9 5.5s6.5-2 9-5.5"/>
+<path class="lashes" d="M12 18.75v1.5M6.4 16.7l-.9 1.3M17.6 16.7l.9 1.3"/>
+</g>
+</svg>

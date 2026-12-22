@@ -1,0 +1,20 @@
+<!-- code | gesture: the brackets open and the slash leans -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-code" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-code { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-code * { transform-box: fill-box; transform-origin: center; }
+.di-code:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-code {
+  .left { animation: di-code-left calc(600 * var(--di-t)) ease-in-out; }
+  .right { animation: di-code-right calc(600 * var(--di-t)) ease-in-out; }
+  .slash { animation: di-code-lean calc(600 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-code-left { 40% { transform: translateX(-1.5px); } }
+@keyframes di-code-right { 40% { transform: translateX(1.5px); } }
+@keyframes di-code-lean { 40% { transform: rotate(14deg); } 75% { transform: rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .di-code * { animation: none !important; transition: none !important; } }
+</style>
+<path class="left" d="M7.5 7.5L3 12l4.5 4.5"/>
+<path class="right" d="M16.5 7.5L21 12l-4.5 4.5"/>
+<path class="slash" d="M13.75 5l-3.5 14"/>
+</svg>

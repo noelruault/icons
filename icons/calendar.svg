@@ -1,0 +1,23 @@
+<!-- calendar | gesture: the rings hop and the days tick by -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-calendar" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-calendar { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-calendar * { transform-box: fill-box; transform-origin: center; }
+.di-calendar:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-calendar {
+  .rings { animation: di-calendar-hop calc(400 * var(--di-t)) ease-in-out; }
+  .day1 { animation: di-calendar-day calc(380 * var(--di-t)) ease-in-out calc(100 * var(--di-t)); }
+  .day2 { animation: di-calendar-day calc(380 * var(--di-t)) ease-in-out calc(240 * var(--di-t)); }
+  .day3 { animation: di-calendar-day calc(380 * var(--di-t)) ease-in-out calc(380 * var(--di-t)); }
+}
+@keyframes di-calendar-hop { 45% { transform: translateY(-1px); } }
+@keyframes di-calendar-day { 45% { transform: translateY(-1.5px); } }
+@media (prefers-reduced-motion: reduce) { .di-calendar * { animation: none !important; transition: none !important; } }
+</style>
+<rect x="3.5" y="6.5" width="17" height="14.5" rx="2.5"/>
+<path class="rings" d="M8 2.75v1M16 2.75v1"/>
+<path d="M7.5 11h9"/>
+<path class="day1" d="M8 16h.01"/>
+<path class="day2" d="M12 16h.01"/>
+<path class="day3" d="M16 16h.01"/>
+</svg>

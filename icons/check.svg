@@ -1,0 +1,18 @@
+<!-- check | gesture: the ring gives way and the tick lands -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-check { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-check * { transform-box: fill-box; transform-origin: center; }
+.di-check .ring { transform-box: view-box; transform-origin: 12px 12px; }
+.di-check:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-check {
+  .ring { animation: di-check-ring calc(650 * var(--di-t)) ease-in-out; }
+  .tick { animation: di-check-land calc(650 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-check-ring { 40% { transform: rotate(-14deg); } 75% { transform: rotate(5deg); } }
+@keyframes di-check-land { 30% { transform: translate(-1px, -1.5px) scale(.9); } 60% { transform: translate(.25px, .5px) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .di-check * { animation: none !important; transition: none !important; } }
+</style>
+<path class="ring" d="M19.7 8.4A8.5 8.5 0 1 1 14.9 4"/>
+<path class="tick" d="M7.5 12l3.5 3.5L19 4"/>
+</svg>

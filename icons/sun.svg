@@ -1,0 +1,30 @@
+<!-- sun | gesture: the rays turn one notch, the moon rocks | state: sun → moon -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-sun { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-sun * { transform-box: fill-box; transform-origin: center; }
+.di-sun :is(.rays, .core, .moon) { transition: transform calc(380 * var(--di-t)) ease, opacity calc(260 * var(--di-t)) ease; }
+.di-sun .moon { opacity: 0; transform: rotate(70deg) scale(.5); }
+.di-sun:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-sun {
+  .rays { opacity: 0; transform: rotate(-60deg) scale(.4); }
+  .core { opacity: 0; transform: scale(.3); }
+  .moon { opacity: 1; transform: none; }
+}
+.di-sun:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-sun {
+  .turn { animation: di-sun-turn calc(650 * var(--di-t)) cubic-bezier(.5, 0, .2, 1.3); }
+  .rock { animation: di-sun-rock calc(650 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-sun-turn { to { transform: rotate(45deg); } }
+@keyframes di-sun-rock { 35% { transform: rotate(-16deg); } 70% { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .di-sun * { animation: none !important; transition: none !important; } }
+</style>
+<circle class="core" cx="12" cy="12" r="4"/>
+<g class="turn">
+<path class="rays" d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M16.95 7.05l1.77-1.77M7.05 7.05L5.28 5.28M7.05 16.95l-1.77 1.77M16.95 16.95l1.77 1.77"/>
+</g>
+<g class="rock">
+<path class="moon" d="M19.7 15.6A8.5 8.5 0 1 1 8.4 4.3a8.5 8.5 0 0 0 11.3 11.3z"/>
+</g>
+</svg>

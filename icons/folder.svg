@@ -1,0 +1,17 @@
+<!-- folder | gesture: the front leans open under its tab -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-folder" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-folder { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-folder * { transform-box: fill-box; transform-origin: 50% 100%; }
+.di-folder:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-folder {
+  .front { animation: di-folder-open calc(700 * var(--di-t)) ease-in-out; }
+  .tab { animation: di-folder-tab calc(700 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-folder-open { 35%, 60% { transform: skewX(-12deg) scaleY(.86); } }
+@keyframes di-folder-tab { 35%, 60% { transform: translateY(-.75px); } }
+@media (prefers-reduced-motion: reduce) { .di-folder * { animation: none !important; transition: none !important; } }
+</style>
+<path class="tab" d="M4.5 6.75V6A1.5 1.5 0 0 1 6 4.5h3l2 2.25h8.5"/>
+<rect class="front" x="3.5" y="9.5" width="17" height="11" rx="2.5"/>
+</svg>

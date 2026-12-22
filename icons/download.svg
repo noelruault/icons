@@ -1,0 +1,17 @@
+<!-- download | gesture: the arrow winds up, drops, and the tray takes the weight -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-download" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-download { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-download * { transform-box: fill-box; transform-origin: center; }
+.di-download:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-download {
+  .arrow { animation: di-download-drop calc(700 * var(--di-t)) ease-in-out; }
+  .tray { animation: di-download-catch calc(700 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-download-drop { 25% { transform: translateY(-1.5px); } 55% { transform: translateY(3px); } 78% { transform: translateY(-.5px); } }
+@keyframes di-download-catch { 50% { transform: none; } 65% { transform: translateY(1.25px); } }
+@media (prefers-reduced-motion: reduce) { .di-download * { animation: none !important; transition: none !important; } }
+</style>
+<path class="arrow" d="M12 3v10.5M7.5 9L12 13.5 16.5 9"/>
+<path class="tray" d="M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5"/>
+</svg>

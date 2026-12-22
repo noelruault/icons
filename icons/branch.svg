@@ -1,0 +1,20 @@
+<!-- branch | gesture: the three commits light up in order -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-branch" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-branch { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-branch * { transform-box: fill-box; transform-origin: center; }
+.di-branch:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-branch {
+  .base { animation: di-branch-pop calc(420 * var(--di-t)) ease-in-out; }
+  .head { animation: di-branch-pop calc(420 * var(--di-t)) ease-in-out calc(160 * var(--di-t)); }
+  .tip { animation: di-branch-pop calc(420 * var(--di-t)) ease-in-out calc(320 * var(--di-t)); }
+}
+@keyframes di-branch-pop { 45% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .di-branch * { animation: none !important; transition: none !important; } }
+</style>
+<circle class="head" cx="6" cy="5" r="2"/>
+<circle class="base" cx="6" cy="19" r="2"/>
+<circle class="tip" cx="18" cy="7" r="2"/>
+<path d="M6 9.75v4.5"/>
+<path d="M18 11.75V12a7 7 0 0 1-7 7h-.25"/>
+</svg>

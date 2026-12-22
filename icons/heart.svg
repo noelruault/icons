@@ -1,0 +1,22 @@
+<!-- heart | gesture: two beats | state: outline → filled -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-heart" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-heart { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-heart * { transform-box: fill-box; transform-origin: center; }
+.di-heart .fill { opacity: 0; transform: scale(.2); transition: transform calc(320 * var(--di-t)) cubic-bezier(.3, 1.5, .5, 1), opacity calc(160 * var(--di-t)) ease; }
+.di-heart:is(.di-on, [data-state="on"]),
+:is(.di-on, [data-state="on"], [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"]) > .di-heart {
+  .fill { opacity: 1; transform: none; }
+}
+.di-heart:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-heart {
+  .beat { animation: di-heart-beat calc(700 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-heart-beat { 18% { transform: scale(1.16); } 36% { transform: scale(.97); } 54% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .di-heart * { animation: none !important; transition: none !important; } }
+</style>
+<g class="beat">
+<path d="M12 20.5S3.5 15.5 3.5 9.25A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8.5 2.05C20.5 15.5 12 20.5 12 20.5z"/>
+<path class="fill" fill="currentColor" d="M12 20.5S3.5 15.5 3.5 9.25A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8.5 2.05C20.5 15.5 12 20.5 12 20.5z"/>
+</g>
+</svg>

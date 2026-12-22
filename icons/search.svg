@@ -1,0 +1,21 @@
+<!-- search | gesture: the glass sweeps a small loop while its glint circles the lens -->
+<svg xmlns="http://www.w3.org/2000/svg" class="di di-search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.di-search { width: var(--di-size, 24px); height: var(--di-size, 24px); stroke-width: var(--di-stroke, 1.75); overflow: visible; --di-t: calc(1ms / var(--di-speed, 1)); }
+.di-search * { transform-box: fill-box; transform-origin: center; }
+.di-search .glint { transform-box: view-box; transform-origin: 10.5px 10.5px; }
+.di-search:is(:hover, :focus-visible, .di-run),
+:is(a, button, summary, label, [role="button"], .di-trigger):is(:hover, :focus-visible, .di-run) .di-search {
+  .scan { animation: di-search-scan calc(900 * var(--di-t)) ease-in-out; }
+  .glint { animation: di-search-glint calc(900 * var(--di-t)) ease-in-out; }
+}
+@keyframes di-search-scan { 25% { transform: translate(-1.5px, -1px); } 50% { transform: translate(1px, -1.5px); } 75% { transform: translate(1.25px, 1px); } }
+@keyframes di-search-glint { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .di-search * { animation: none !important; transition: none !important; } }
+</style>
+<g class="scan">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path class="glint" d="M7.5 10.5a3 3 0 0 1 3-3"/>
+<path d="M17.1 17.1L21 21"/>
+</g>
+</svg>
