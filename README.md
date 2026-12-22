@@ -104,6 +104,17 @@ They are drawn from scratch for this repository, on one set of rules:
 
 **Each file stands alone.** Its selectors all start with `.di-<name>` and its keyframes with `di-<name>-`, so icons cannot collide with each other or with the page. The CSS uses nesting without the `&` character, which keeps every file valid as a standalone SVG document.
 
+## Make a Mac app icon
+
+`tools/app-icon.swift` puts any one-colour SVG on a rounded tile and writes an `.icns` file with all ten sizes, from 16 to 1024 pixels. It needs macOS and Apple's Command Line Tools, nothing else.
+
+```sh
+swift tools/app-icon.swift icons/bell.svg Bell.icns
+swift tools/app-icon.swift icons/lock.svg Lock.icns 2b8a6b 12403a ffffff
+```
+
+The three optional colours are the top of the tile, the bottom of the tile and the icon. The drawing is used as a stencil, so a multicolour SVG comes out in one colour.
+
 ## What it costs, measured
 
 Measured with `tools/measure.ts` in headless Chromium 159 on an Apple silicon laptop, reading the browser's own counters (`Performance.getMetrics` over the DevTools protocol) while the gallery page plays things, two runs with the same counts:
@@ -127,7 +138,7 @@ bun test        # the rules, as tests; no install step, there are no dependencie
 bun build.ts    # regenerate index.html
 ```
 
-`lint.ts` holds the rules, `build.ts` generates the page, `gallery.html` is the page template. `tools/measure.ts` is the only file that needs anything installed (Playwright), and only to repeat the measurements above.
+`lint.ts` holds the rules, `build.ts` generates the page, `gallery.html` is the page template. `tools/measure.ts` needs Playwright installed, and only to repeat the measurements above. The app icon test runs on macOS and is skipped elsewhere.
 
 ## License
 
